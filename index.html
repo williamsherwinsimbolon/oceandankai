@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerita Alkitab — Ocean &amp; Kai | Keluarga Ocean Simbolon</title>
+  <meta name="description" content="Cerita Alkitab harian melalui percakapan hangat Kakak Ocean dan Adik Kai — Keluarga Ocean Simbolon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="story.css?v=7" />
+</head>
+
+<body>
+  <!-- Stage 1: First-Visit Interactive Sticker Welcome Screen (Ocean & Kai) -->
+  <div class="welcome-splash" id="welcomeSplash" role="dialog" aria-modal="true" aria-label="Sambutan Ocean dan Kai">
+    <div class="welcome-inner">
+      <div class="sticker-bubble" id="stickerBubble">
+        <span class="bubble-wave" aria-hidden="true">👋</span>
+        <span id="stickerBubbleText">Klik tombol Hai untuk masuk!</span>
+      </div>
+
+      <button type="button" class="sticker-card" id="welcomeStickerBtn" aria-label="Stiker Ocean dan Kai">
+        <span class="sticker-spark s1" aria-hidden="true">✨</span>
+        <span class="sticker-spark s2" aria-hidden="true">❤️</span>
+        <div class="sticker-frame">
+          <img src="images/sticker-ocean-kai.jpg" alt="Stiker Ocean mencium adik Kai" />
+        </div>
+        <span class="sticker-tag">Ocean &amp; Kai</span>
+      </button>
+
+      <button type="button" class="welcome-enter-btn" id="welcomeEnterBtn">
+        <span class="btn-wave" aria-hidden="true">👋</span> Hai!
+      </button>
+    </div>
+  </div>
+
+  <!-- Stage 2: Cinematic Family Photo Showcase Intro -->
+  <div class="family-intro-stage" id="familyIntroStage" aria-hidden="true">
+    <div class="intro-content">
+      <p class="intro-kicker">Selamat Datang di Rumah Kami</p>
+      <div class="intro-photo-fan">
+        <div class="intro-photo-card p1">
+          <img src="images/sherwin.jpg" alt="William Sherwin Simbolon" />
+          <span>Sherwin</span>
+        </div>
+        <div class="intro-photo-card p2">
+          <img src="images/ester.jpg" alt="Ester J E W Ndruru" />
+          <span>Ester</span>
+        </div>
+        <div class="intro-photo-card p3">
+          <img src="images/ocean.jpg?v=2" alt="Ocean Abygail Simbolon" />
+          <span>Ocean</span>
+        </div>
+        <div class="intro-photo-card p4">
+          <img src="images/kai.jpg" alt="Kai Nicanor Simbolon" />
+          <span>Kai</span>
+        </div>
+      </div>
+      <h2 class="intro-title">Keluarga <span class="accent-word">Ocean</span> Simbolon</h2>
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 3: Brief "Cerita Hari Ini" Title Card -->
+  <div class="story-intro-stage" id="storyIntroStage" aria-hidden="true">
+    <div class="story-intro-inner">
+      <div class="story-intro-avatars" aria-hidden="true">
+        <img src="images/char-ocean-face.png" alt="" />
+        <img src="images/char-kai-face.png" alt="" />
+      </div>
+      <p class="intro-kicker">Cerita Hari Ini</p>
+      <h2 class="story-intro-title" id="introStoryTitle">Daud &amp; Goliat</h2>
+      <p class="story-intro-meta" id="introStoryMeta">1 Samuel 17 &middot; Ocean &amp; Kai</p>
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar is-short"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Snowfall & Flying Santa (Behind Story Column) -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="santa-sky" id="santaSky" aria-hidden="true">
+    <div class="santa-sleigh">
+      <svg viewBox="0 0 280 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="56" r="2.2" fill="#f59e0b" opacity="0.7" class="stardust d1" />
+        <circle cx="28" cy="48" r="1.6" fill="#fbbf24" opacity="0.65" class="stardust d2" />
+        <circle cx="38" cy="60" r="2" fill="#f59e0b" opacity="0.7" class="stardust d3" />
+        <circle cx="52" cy="52" r="1.5" fill="#93c5fd" opacity="0.85" class="stardust d1" />
+        <path d="M132 45 Q164 56 196 44" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M134 49 Q168 62 204 49" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
+        <path d="M56 76 H134 C144 76 150 70 150 62" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M74 66 V76 M118 66 V76" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M60 44 C60 44 68 68 84 68 H132 C140 68 144 58 140 48 L128 48 C124 55 112 56 102 56 H78 C72 56 68 48 64 44 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.8" />
+        <path d="M76 62 H130" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+        <ellipse cx="84" cy="46" rx="14" ry="12" fill="#92400e" />
+        <rect x="76" y="34" width="10" height="9" rx="1.5" fill="#10b981" transform="rotate(-12 76 34)" />
+        <rect x="85" y="33" width="9" height="8" rx="1.5" fill="#3b82f6" transform="rotate(10 85 33)" />
+        <path d="M81 33 L80 42" stroke="#fde68a" stroke-width="1.5" />
+        <path d="M104 54 C104 42 110 36 118 36 C126 36 130 43 130 54 Z" fill="#ef4444" />
+        <path d="M105 49 H129" stroke="#1f2937" stroke-width="3.2" />
+        <rect x="115" y="46.5" width="5" height="5" rx="1" fill="#fbbf24" />
+        <circle cx="117" cy="29" r="7.5" fill="#fed7aa" />
+        <path d="M110 30 C110 38 114 42 119 42 C124 42 126 36 125 30 C122 33 113 33 110 30 Z" fill="#ffffff" />
+        <circle cx="120" cy="27.5" r="1" fill="#1f2937" />
+        <circle cx="118.5" cy="30" r="1.4" fill="#fca5a5" opacity="0.8" />
+        <path d="M109 25 C110 17 119 15 124 21 L125 25 Z" fill="#dc2626" />
+        <path d="M109 24 C104 22 101 24 99 27" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="98" cy="27.5" r="2.6" fill="#ffffff" />
+        <rect x="108.5" y="23" width="17" height="3.2" rx="1.6" fill="#ffffff" />
+        <path d="M126 42 L135 35" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="136" cy="34" r="2.4" fill="#ffffff" />
+        <g transform="translate(174, 30)">
+          <ellipse cx="18" cy="24" rx="13" ry="7" fill="#92400e" />
+          <path d="M27 21 L33 12" stroke="#92400e" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="35" cy="11" rx="6" ry="4.2" fill="#92400e" />
+          <path d="M33 7 L31 1 M31 4 L28 3 M36 7 L39 2 M38 4 L41 4" stroke="#78350f" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M10 29 L5 39 M15 30 L14 40 M24 29 L29 38 M28 28 L35 35" stroke="#78350f" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M26 17 L32 19" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="36.5" cy="10" r="0.9" fill="#111827" />
+        </g>
+        <g transform="translate(222, 24)">
+          <ellipse cx="18" cy="24" rx="14" ry="7.2" fill="#b45309" />
+          <path d="M28 20 L34 11" stroke="#b45309" stroke-width="5.2" stroke-linecap="round" />
+          <ellipse cx="37" cy="10" rx="6.2" ry="4.4" fill="#b45309" />
+          <path d="M34 6 L32 0 M32 3 L29 2 M37 6 L40 1 M39 3 L42 3" stroke="#78350f" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M10 29 L4 39 M15 30 L13 40 M25 29 L31 38 M29 28 L37 35" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M27 16 L33 18" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+          <circle cx="38.5" cy="9" r="0.95" fill="#111827" />
+          <circle cx="43.5" cy="10.5" r="2.6" fill="#ff2a2a" />
+          <circle cx="43.5" cy="10.5" r="5.5" fill="#ff2a2a" opacity="0.32" class="rudolph-glow" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Shared Minimal Apple Navbar -->
+  <header class="apple-nav">
+    <div class="nav-wrap">
+      <a href="index.html" class="nav-brand">Keluarga Ocean Simbolon</a>
+
+      <nav class="nav-menu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-item is-active">Cerita Alkitab</a>
+        <a href="keluarga.html" class="nav-item">Informasi Keluarga</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="xmas-toggle" id="xmasToggle" aria-pressed="true" title="Matikan / Nyalakan Animasi Salju">
+          <span aria-hidden="true">❄</span> Salju
+        </button>
+        <a href="keluarga.html" class="nav-pill">Informasi Keluarga</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Clean Editorial Storybook Header -->
+    <section class="story-header-section">
+      <div class="container container-story">
+        <div class="header-top">
+          <p class="eyebrow">Cerita Alkitab Harian &middot; Ocean &amp; Kai</p>
+          <h1 class="story-headline" id="storyTitle">Daud &amp; Goliat</h1>
+          <p class="story-lead" id="storySubtitle"></p>
+          <p class="story-meta" id="storyMeta">Cerita #01 &middot; 1 Samuel 17</p>
+        </div>
+
+        <!-- Story Archive Selector (shown automatically when there are multiple stories) -->
+        <div class="story-tabs" id="storyTabs" role="tablist" aria-label="Pilih Cerita Alkitab"></div>
+
+        <!-- Watercolor Characters Stage (seamlessly blended on clean paper) -->
+        <div class="characters-pair" aria-label="Tokoh cerita: Ocean dan Kai">
+          <figure class="char-figure">
+            <img src="images/char-ocean-face.png" alt="Karakter Kakak Ocean" />
+            <figcaption>
+              <strong>Ocean</strong>
+              <span>Kakak</span>
+            </figcaption>
+          </figure>
+
+          <figure class="char-figure is-kai-sticker">
+            <img src="images/char-kai-face.png" alt="Karakter Adik Kai" />
+            <figcaption>
+              <strong>Kai</strong>
+              <span>Adik</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Conversation Body -->
+    <section class="story-body-section" id="cerita-hari-ini">
+      <div class="container container-reading">
+        <div class="dialogue-list" id="chatFeed">
+          <!-- Rendered from stories.js -->
+        </div>
+
+        <!-- Simpulan & Ayat -->
+        <section class="reflection-block" id="simpulan">
+          <p class="reflection-eyebrow">Simpulan</p>
+          <p class="reflection-text" id="storyConclusion"></p>
+
+          <blockquote class="verse-block">
+            <p class="verse-text" id="storyVerse"></p>
+            <cite class="verse-ref" id="storyVerseRef"></cite>
+          </blockquote>
+
+          <div class="share-bar">
+            <a href="#" class="text-btn primary" id="shareWaBtn" target="_blank" rel="noopener noreferrer">
+              Bagikan ke WhatsApp
+            </a>
+            <button type="button" class="text-btn secondary" id="copyStoryBtn">
+              Salin Renungan
+            </button>
+          </div>
+        </section>
+
+        <!-- Clean Link to Family Info Page -->
+        <section class="family-link-card">
+          <div class="family-link-text">
+            <p class="reflection-eyebrow">Keluarga Kami</p>
+            <h2>Keluarga Ocean Simbolon</h2>
+            <p>Lihat profil keluarga, silsilah, nilai yang kami pegang, jejak waktu, dan galeri foto kebersamaan.</p>
+          </div>
+          <a href="keluarga.html" class="family-link-btn">Buka Informasi Keluarga &rarr;</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="story-toast" id="storyToast" role="status" aria-live="polite"></div>
+
+  <footer class="apple-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">Keluarga Ocean Simbolon</div>
+        <p class="footer-sub">William Sherwin Simbolon &bull; Ester J E W Ndruru &bull; Ocean Abygail Simbolon &bull; Kai Nicanor Simbolon</p>
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="currentYear"></span> Keluarga Ocean Simbolon &middot; <em>Yosua 24:15</em>
+      </div>
+    </div>
+  </footer>
+
+  <script src="stories.js?v=5"></script>
+  <script src="story.js?v=5"></script>
+</body>
+
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Natal — Keluarga Ocean Simbolon</title>
+  <meta name="description" content="Halaman resmi Keluarga Ocean Simbolon — Edisi Natal 2026. William Sherwin Simbolon, Ester J E W Ndruru, Ocean Abygail Simbolon, dan Kai Nicanor Simbolon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="christmas.css?v=10" />
+</head>
+
+<body class="xmas-theme">
+  <!-- Full-Screen Canvas Snowfall -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Flying Santa Claus & Reindeer Sleigh -->
+  <div class="santa-sky" id="santaSky" aria-hidden="true">
+    <button type="button" class="santa-sleigh" id="santaSleigh" title="Klik Sinterklas!" aria-label="Sinterklas terbang">
+      <svg viewBox="0 0 280 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Magic Stardust Trail -->
+        <circle cx="14" cy="56" r="2.2" fill="#fde68a" opacity="0.85" class="stardust d1" />
+        <circle cx="28" cy="48" r="1.6" fill="#fef08a" opacity="0.7" class="stardust d2" />
+        <circle cx="38" cy="60" r="2" fill="#fbbf24" opacity="0.8" class="stardust d3" />
+        <circle cx="52" cy="52" r="1.5" fill="#ffffff" opacity="0.9" class="stardust d1" />
+
+        <!-- Reins -->
+        <path d="M132 45 Q164 56 196 44" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M134 49 Q168 62 204 49" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round" opacity="0.8" />
+
+        <!-- Sleigh Runner -->
+        <path d="M56 76 H134 C144 76 150 70 150 62" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M74 66 V76 M118 66 V76" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Sleigh Body -->
+        <path d="M60 44 C60 44 68 68 84 68 H132 C140 68 144 58 140 48 L128 48 C124 55 112 56 102 56 H78 C72 56 68 48 64 44 Z" fill="#dc2626" stroke="#fbbf24" stroke-width="1.8" />
+        <!-- Gold Trim on Sleigh -->
+        <path d="M76 62 H130" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+
+        <!-- Gift Sack in Sleigh -->
+        <ellipse cx="84" cy="46" rx="14" ry="12" fill="#92400e" />
+        <rect x="76" y="34" width="10" height="9" rx="1.5" fill="#10b981" transform="rotate(-12 76 34)" />
+        <rect x="85" y="33" width="9" height="8" rx="1.5" fill="#3b82f6" transform="rotate(10 85 33)" />
+        <path d="M81 33 L80 42" stroke="#fde68a" stroke-width="1.5" />
+
+        <!-- Santa Claus -->
+        <!-- Coat -->
+        <path d="M104 54 C104 42 110 36 118 36 C126 36 130 43 130 54 Z" fill="#ef4444" />
+        <path d="M105 49 H129" stroke="#1f2937" stroke-width="3.2" />
+        <rect x="115" y="46.5" width="5" height="5" rx="1" fill="#fbbf24" />
+        <!-- Santa Head -->
+        <circle cx="117" cy="29" r="7.5" fill="#fed7aa" />
+        <!-- Santa Beard -->
+        <path d="M110 30 C110 38 114 42 119 42 C124 42 126 36 125 30 C122 33 113 33 110 30 Z" fill="#ffffff" />
+        <!-- Santa Eye & Rosy Cheek -->
+        <circle cx="120" cy="27.5" r="1" fill="#1f2937" />
+        <circle cx="118.5" cy="30" r="1.4" fill="#fca5a5" opacity="0.8" />
+        <!-- Santa Hat -->
+        <path d="M109 25 C110 17 119 15 124 21 L125 25 Z" fill="#dc2626" />
+        <path d="M109 24 C104 22 101 24 99 27" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <circle cx="98" cy="27.5" r="2.6" fill="#ffffff" />
+        <rect x="108.5" y="23" width="17" height="3.2" rx="1.6" fill="#ffffff" />
+        <!-- Waving Hand -->
+        <path d="M126 42 L135 35" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" />
+        <circle cx="136" cy="34" r="2.4" fill="#ffffff" />
+
+        <!-- Reindeer 1 (Back) -->
+        <g transform="translate(174, 30)">
+          <ellipse cx="18" cy="24" rx="13" ry="7" fill="#92400e" />
+          <path d="M27 21 L33 12" stroke="#92400e" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="35" cy="11" rx="6" ry="4.2" fill="#92400e" />
+          <!-- Antlers -->
+          <path d="M33 7 L31 1 M31 4 L28 3 M36 7 L39 2 M38 4 L41 4" stroke="#78350f" stroke-width="1.5" stroke-linecap="round" />
+          <!-- Legs -->
+          <path d="M10 29 L5 39 M15 30 L14 40 M24 29 L29 38 M28 28 L35 35" stroke="#78350f" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Scarf -->
+          <path d="M26 17 L32 19" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="36.5" cy="10" r="0.9" fill="#111827" />
+        </g>
+
+        <!-- Reindeer 2 (Rudolph - Lead) -->
+        <g transform="translate(222, 24)">
+          <ellipse cx="18" cy="24" rx="14" ry="7.2" fill="#b45309" />
+          <path d="M28 20 L34 11" stroke="#b45309" stroke-width="5.2" stroke-linecap="round" />
+          <ellipse cx="37" cy="10" rx="6.2" ry="4.4" fill="#b45309" />
+          <!-- Antlers -->
+          <path d="M34 6 L32 0 M32 3 L29 2 M37 6 L40 1 M39 3 L42 3" stroke="#78350f" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Legs -->
+          <path d="M10 29 L4 39 M15 30 L13 40 M25 29 L31 38 M29 28 L37 35" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Red Scarf -->
+          <path d="M27 16 L33 18" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+          <circle cx="38.5" cy="9" r="0.95" fill="#111827" />
+          <!-- Rudolph Glowing Red Nose -->
+          <circle cx="43.5" cy="10.5" r="2.6" fill="#ff2a2a" class="rudolph-nose" />
+          <circle cx="43.5" cy="10.5" r="5.5" fill="#ff2a2a" opacity="0.32" class="rudolph-glow" />
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Interactive Floating Christmas Tree Corner Widget -->
+  <div class="xmas-tree-corner" id="xmasTreeWidget">
+    <button type="button" class="xmas-tree-btn" id="xmasTreeBtn" aria-label="Pohon Natal Interaktif" title="Klik Pohon Natal untuk kejutan!">
+      <svg viewBox="0 0 120 155" fill="none" xmlns="http://www.w3.org/2000/svg" class="tree-svg">
+        <!-- Soft Ground Glow -->
+        <ellipse cx="60" cy="144" rx="44" ry="8" fill="#fbbf24" opacity="0.22" />
+        <!-- Trunk -->
+        <rect x="51" y="122" width="18" height="22" rx="3" fill="#78350f" />
+        <!-- Pine Tiers -->
+        <path d="M60 44 L16 126 H104 Z" fill="url(#pineGrad3)" />
+        <path d="M60 32 L24 98 H96 Z" fill="url(#pineGrad2)" />
+        <path d="M60 20 L34 70 H86 Z" fill="url(#pineGrad1)" />
+        <!-- Snow Dusting on Branches -->
+        <path d="M60 20 L48 43 Q54 46 60 42 Q66 46 72 43 Z" fill="#ffffff" opacity="0.28" />
+        <path d="M35 70 Q46 75 60 71 Q74 75 85 70 L81 63 Q60 68 39 63 Z" fill="#ffffff" opacity="0.2" />
+        <path d="M25 98 Q42 104 60 99 Q78 104 95 98 L90 91 Q60 97 30 91 Z" fill="#ffffff" opacity="0.18" />
+
+        <!-- Golden Garland Ribbons -->
+        <path d="M43 56 Q60 65 77 56" stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+        <path d="M32 84 Q60 96 88 84" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+        <path d="M22 112 Q60 126 98 112" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" opacity="0.8" />
+
+        <!-- Twinkling Ornaments -->
+        <circle cx="54" cy="52" r="4" fill="#ef4444" class="ornament o1" />
+        <circle cx="68" cy="59" r="3.6" fill="#fbbf24" class="ornament o2" />
+        <circle cx="46" cy="79" r="4.2" fill="#38bdf8" class="ornament o3" />
+        <circle cx="62" cy="84" r="4.5" fill="#ef4444" class="ornament o1" />
+        <circle cx="76" cy="78" r="3.8" fill="#fde68a" class="ornament o4" />
+        <circle cx="38" cy="108" r="4.5" fill="#fbbf24" class="ornament o2" />
+        <circle cx="56" cy="113" r="4.2" fill="#34d399" class="ornament o3" />
+        <circle cx="72" cy="109" r="4.5" fill="#ef4444" class="ornament o4" />
+        <circle cx="86" cy="116" r="3.8" fill="#38bdf8" class="ornament o1" />
+
+        <!-- Glowing Top Star -->
+        <g class="tree-star">
+          <circle cx="60" cy="16" r="14" fill="#fde68a" opacity="0.26" />
+          <path d="M60 4 L63.5 12.2 L72.4 13 L65.6 18.8 L67.6 27.5 L60 22.8 L52.4 27.5 L54.4 18.8 L47.6 13 L56.5 12.2 Z" fill="#fde047" stroke="#fef9c3" stroke-width="1" />
+        </g>
+
+        <!-- Gift Boxes -->
+        <g>
+          <rect x="24" y="128" width="20" height="16" rx="2.5" fill="#dc2626" />
+          <rect x="32.5" y="128" width="3" height="16" fill="#fde68a" />
+          <rect x="24" y="134.5" width="20" height="3" fill="#fde68a" />
+        </g>
+        <g>
+          <rect x="76" y="130" width="22" height="14" rx="2.5" fill="#059669" />
+          <rect x="85.5" y="130" width="3" height="14" fill="#fca5a5" />
+          <rect x="76" y="135.5" width="22" height="3" fill="#fca5a5" />
+        </g>
+
+        <defs>
+          <linearGradient id="pineGrad1" x1="60" y1="20" x2="60" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#34d399" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+          <linearGradient id="pineGrad2" x1="60" y1="32" x2="60" y2="98" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#047857" />
+          </linearGradient>
+          <linearGradient id="pineGrad3" x1="60" y1="44" x2="60" y2="126" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#059669" />
+            <stop offset="100%" stop-color="#064e3b" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="tree-badge">Natal 2026</span>
+    </button>
+  </div>
+
+  <!-- Festive Toast Notification -->
+  <div class="xmas-toast" id="xmasToast" role="status" aria-live="polite"></div>
+
+  <!-- Shared Minimal Apple Navbar -->
+  <header class="apple-nav" id="appleNav">
+    <div class="nav-wrap">
+      <a href="index.html" class="nav-brand">Keluarga Ocean Simbolon</a>
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-item">Cerita Alkitab</a>
+        <a href="keluarga.html" class="nav-item is-active">Informasi Keluarga</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="xmas-toggle" id="xmasToggle" aria-pressed="true" title="Matikan / Nyalakan Animasi Salju">
+          <span aria-hidden="true">❄</span> Salju
+        </button>
+        <a href="index.html" class="nav-pill">Cerita Alkitab</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CHAPTER 1: Sticky Scroll-Driven Apple Hero (Dark) -->
+    <section class="hero-stage" id="hero">
+      <div class="hero-sticky">
+        <div class="hero-aurora" aria-hidden="true"></div>
+
+        <div class="hero-copy" id="heroCopy">
+          <h1 class="hero-headline">
+            Keluarga <span class="text-gradient">Ocean</span> Simbolon.
+          </h1>
+        </div>
+
+        <!-- Scroll-choreographed 4-Portrait Showcase -->
+        <div class="hero-showcase" id="heroShowcase">
+          <div class="showcase-card card-1" data-member-id="sherwin">
+            <img src="images/sherwin.jpg" alt="William Sherwin Simbolon" />
+            <div class="showcase-label">
+              <span>Ayah</span>
+              <strong>Sherwin</strong>
+            </div>
+          </div>
+          <div class="showcase-card card-2" data-member-id="ester">
+            <img src="images/ester.jpg" alt="Ester J E W Ndruru" />
+            <div class="showcase-label">
+              <span>Ibu</span>
+              <strong>Ester</strong>
+            </div>
+          </div>
+          <div class="showcase-card card-3" data-member-id="ocean">
+            <img src="images/ocean.jpg?v=2" alt="Ocean Abygail Simbolon" />
+            <div class="showcase-label">
+              <span>Anak Pertama</span>
+              <strong>Ocean</strong>
+            </div>
+          </div>
+          <div class="showcase-card card-4" data-member-id="kai">
+            <img src="images/kai.jpg" alt="Kai Nicanor Simbolon" />
+            <div class="showcase-label">
+              <span>Anak Kedua</span>
+              <strong>Kai</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+          <span>Gulir ke bawah</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: Apple Signature Scroll-Lit Word-by-Word Manifesto (Dark) -->
+    <section class="manifesto-section" id="cerita">
+      <div class="manifesto-sticky">
+        <div class="container-narrow">
+          <p class="eyebrow-dark">Yosua 24 : 15</p>
+          <h2 class="manifesto-text" id="manifestoText">
+            &ldquo;Tetapi jika kamu anggap tidak baik untuk beribadah kepada TUHAN, pilihlah pada hari ini kepada siapa kamu akan beribadah; allah yang kepadanya nenek moyangmu beribadah di seberang sungai Efrat, atau allah orang Amori yang negerinya kamu diami ini. Tetapi aku dan seisi rumahku, kami akan beribadah kepada TUHAN!&rdquo;
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: Apple-Style Bento Grid for Family Members (Light #f5f5f7) -->
+    <section class="section-light" id="anggota">
+      <div class="container">
+        <div class="chapter-head reveal-up">
+          <p class="eyebrow-light">Anggota Keluarga</p>
+          <h2 class="display-title">Kenali lebih dekat.</h2>
+          <p class="display-sub">Empat karakter unik yang saling melengkapi setiap hari. Klik tombol <strong>+</strong>
+            pada tiap kartu untuk profil lengkap.</p>
+        </div>
+
+        <div class="apple-bento" id="appleBento">
+          <!-- Rendered from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: Cinematic Dark Family Tree (Dark #000) -->
+    <section class="section-dark" id="silsilah">
+      <div class="container">
+        <div class="chapter-head center reveal-up">
+          <p class="eyebrow-dark">Struktur Keluarga</p>
+          <h2 class="display-title light-text">Satu akar. Dua generasi.</h2>
+          <p class="display-sub dark-sub">Dari William Sherwin Simbolon dan Ester J E W Ndruru, tumbuh dua buah hati
+            yang membawa sukacita.</p>
+        </div>
+
+        <div class="apple-tree" id="appleTree">
+          <div class="tree-opung-toggle-wrap">
+            <button
+              type="button"
+              class="tree-opung-toggle"
+              id="opungToggleBtn"
+              aria-expanded="false"
+              aria-controls="opungBranch"
+            >
+              <span class="opung-toggle-icon" aria-hidden="true">+</span>
+              <span class="opung-toggle-label">Tampilkan Opung Doli &amp; Opung Boru</span>
+            </button>
+          </div>
+
+          <div class="opung-branch" id="opungBranch" aria-hidden="true">
+            <div class="opung-branch-inner">
+              <div class="tree-tier opung-tier">
+                <button type="button" class="glass-node opung-node" data-member-id="opung-doli">
+                  <div class="node-photo opung-photo-doli">
+                    <img src="images/galeri/galeri-8.jpg" alt="Bpk. Donal Simbolon" />
+                  </div>
+                  <div class="node-meta">
+                    <span class="node-role">Opung Doli</span>
+                    <strong>Bpk. Donal Simbolon</strong>
+                    <small>Ayah dari Sherwin</small>
+                  </div>
+                </button>
+
+                <div class="tree-bridge" aria-hidden="true">
+                  <span class="bridge-dot"></span>
+                </div>
+
+                <button type="button" class="glass-node opung-node" data-member-id="opung-boru">
+                  <div class="node-photo opung-photo-boru">
+                    <img src="images/galeri/galeri-8.jpg" alt="Ibu Riris Hutahuruk" />
+                  </div>
+                  <div class="node-meta">
+                    <span class="node-role">Opung Boru</span>
+                    <strong>Ibu Riris Hutahuruk</strong>
+                    <small>Ibu dari Sherwin</small>
+                  </div>
+                </button>
+              </div>
+
+              <div class="tree-svg-wrap opung-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 600 84" fill="none" preserveAspectRatio="none">
+                  <path class="opung-glow-path" d="M300 0 V40 H150 V84" stroke="url(#appleLineGrad)" stroke-width="2.5" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-tier parents-tier">
+            <button type="button" class="glass-node" data-member-id="sherwin">
+              <div class="node-photo"><img src="images/sherwin.jpg" alt="William Sherwin Simbolon" /></div>
+              <div class="node-meta">
+                <span class="node-role">Ayah</span>
+                <strong>William Sherwin Simbolon</strong>
+                <small>Sherwin</small>
+              </div>
+            </button>
+
+            <div class="tree-bridge" aria-hidden="true">
+              <span class="bridge-dot"></span>
+            </div>
+
+            <button type="button" class="glass-node" data-member-id="ester">
+              <div class="node-photo"><img src="images/ester.jpg" alt="Ester J E W Ndruru" /></div>
+              <div class="node-meta">
+                <span class="node-role">Ibu</span>
+                <strong>Ester J E W Ndruru</strong>
+                <small>Ester</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="tree-svg-wrap" aria-hidden="true">
+            <svg viewBox="0 0 600 100" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="appleLineGrad" x1="0" y1="0" x2="600" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0071e3" />
+                  <stop offset="50%" stop-color="#ec4899" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <path class="glow-path" d="M300 0 V46" stroke="url(#appleLineGrad)" stroke-width="2.5" />
+              <path class="glow-path" d="M150 46 H450" stroke="url(#appleLineGrad)" stroke-width="2.5" />
+              <path class="glow-path" d="M150 46 V100" stroke="url(#appleLineGrad)" stroke-width="2.5" />
+              <path class="glow-path" d="M450 46 V100" stroke="url(#appleLineGrad)" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="tree-tier children-tier">
+            <button type="button" class="glass-node" data-member-id="ocean">
+              <div class="node-photo"><img src="images/ocean.jpg?v=2" alt="Ocean Abygail Simbolon" /></div>
+              <div class="node-meta">
+                <span class="node-role">Anak Pertama &bull; Perempuan</span>
+                <strong>Ocean Abygail Simbolon</strong>
+                <small>Ocean</small>
+              </div>
+            </button>
+
+            <button type="button" class="glass-node" data-member-id="kai">
+              <div class="node-photo"><img src="images/kai.jpg" alt="Kai Nicanor Simbolon" /></div>
+              <div class="node-meta">
+                <span class="node-role">Anak Kedua &bull; Laki-laki</span>
+                <strong>Kai Nicanor Simbolon</strong>
+                <small>Kai</small>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: Apple Horizontal Carousel Rail (Light #f5f5f7) -->
+    <section class="section-light" id="nilai">
+      <div class="container">
+        <div class="rail-header reveal-up">
+          <div>
+            <p class="eyebrow-light">Nilai &amp; Filosofi</p>
+            <h2 class="display-title">Yang selalu kami jaga.</h2>
+          </div>
+          <div class="rail-controls">
+            <button type="button" class="rail-btn" id="railPrev" aria-label="Geser kiri">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="rail-btn" id="railNext" aria-label="Geser kanan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="apple-rail" id="valuesRail">
+        <!-- Rendered from data.js -->
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: Perjalanan & Momen Keluarga (Dark #000) -->
+    <section class="section-dark" id="perjalanan">
+      <div class="container">
+        <div class="chapter-head reveal-up">
+          <p class="eyebrow-dark">Jejak Waktu</p>
+          <h2 class="display-title light-text">Setiap langkah berarti.</h2>
+          <p class="display-sub dark-sub">Momen-momen yang membentuk Keluarga Ocean Simbolon hingga hari ini.</p>
+        </div>
+
+        <div class="apple-timeline" id="appleTimeline">
+          <!-- Rendered from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: Galeri Foto Keluarga (Light #f5f5f7) -->
+    <section class="section-light" id="galeri">
+      <div class="container">
+        <div class="gallery-head reveal-up">
+          <div>
+            <p class="eyebrow-light">Galeri Foto Kami</p>
+            <h2 class="display-title">Kenangan penuh sukacita.</h2>
+            <p class="display-sub">Koleksi foto kebersamaan Keluarga Ocean Simbolon. Klik foto untuk melihat ukuran penuh.</p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1TlRRFa0LWh6YCW8Mu7FAbeN8wYc7zgtw" target="_blank" rel="noopener noreferrer" class="drive-gallery-btn">
+            <span aria-hidden="true">📁</span> Buka di Google Drive
+          </a>
+        </div>
+
+        <div class="family-gallery-grid" id="familyGallery">
+          <!-- Rendered from data.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Apple-Style Footer -->
+  <footer class="apple-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">Keluarga Ocean Simbolon &bull; Keluarga Kristen Advent</div>
+        <p class="footer-sub">William Sherwin Simbolon &bull; Ester J E W Ndruru &bull; Ocean Abygail Simbolon &bull; Kai Nicanor Simbolon</p>
+        <p class="footer-blessing">Menyambut Sabat dengan syukur, bertumbuh dalam kasih Kristus. &bull; <em>Yosua 24 : 15 &bull; Maranatha!</em></p>
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="currentYear"></span> Keluarga Ocean Simbolon. Damai Kristus &amp; Sukacita Natal. 🎄
+      </div>
+    </div>
+  </footer>
+
+  <!-- Apple-Style Frosted Quick-Look Sheet Modal -->
+  <div class="sheet-backdrop" id="memberSheet" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="sheet-panel">
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Tutup">&times;</button>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Gallery Lightbox -->
+  <div class="lightbox-backdrop" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup galeri">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <strong id="lightboxTitle"></strong>
+        <span id="lightboxText"></span>
+        <small id="lightboxCounter"></small>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+
+  <script src="data.js?v=gal8"></script>
+  <script src="script.js?v=welcome8"></script>
+</body>
+
+</html>
