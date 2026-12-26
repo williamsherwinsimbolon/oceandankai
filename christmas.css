@@ -2409,6 +2409,8 @@ body {
 }
 
 .nav-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--ipad-blue);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(0, 113, 227, 0.26);

@@ -117,6 +117,8 @@ body.snow-paused .snow-canvas {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   font: inherit;
   font-size: 0.74rem;
   font-weight: 500;
@@ -215,6 +217,8 @@ body.snow-paused .snow-canvas {
 .nav-pill {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 0.76rem;
   font-weight: 500;
   padding: 0.38rem 0.9rem;
@@ -689,6 +693,23 @@ body.snow-paused .snow-canvas {
 @media (max-width: 720px) {
   .nav-menu {
     display: none;
+  }
+
+  .nav-brand {
+    font-size: 0.84rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-pill {
+    font-size: 0.72rem;
+    padding: 0.34rem 0.72rem;
+  }
+
+  .xmas-toggle {
+    font-size: 0.72rem;
+    padding: 0.32rem 0.6rem;
   }
 
   .story-header-section {
