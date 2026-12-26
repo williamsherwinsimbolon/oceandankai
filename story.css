@@ -939,19 +939,36 @@ body.snow-paused .snow-canvas {
   transform: translateY(-2px) scale(1.03);
 }
 
-/* Stage 2: Family Intro */
+/* Stage 2 & Stage 3: Seamless Crossfade Overlays (Zero Background Flash) */
 .family-intro-stage,
 .story-intro-stage {
-  z-index: 2950;
-  display: none;
+  display: grid;
+  visibility: hidden;
   opacity: 0;
+  pointer-events: none;
   cursor: pointer;
+}
+
+.family-intro-stage {
+  z-index: 2960;
+}
+
+.story-intro-stage {
+  z-index: 2950;
 }
 
 .family-intro-stage.is-active,
 .story-intro-stage.is-active {
-  display: grid;
+  visibility: visible;
   opacity: 1;
+  pointer-events: auto;
+}
+
+.family-intro-stage.is-leaving,
+.story-intro-stage.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
 }
 
 .intro-content,

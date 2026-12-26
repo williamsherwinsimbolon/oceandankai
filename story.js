@@ -233,12 +233,15 @@ function initThreeStageWelcome() {
       showStoryTitleStage();
       return;
     }
-    familyStage.classList.add("is-leaving");
-    setTimeout(() => {
-      familyStage.classList.remove("is-active", "is-leaving");
-      familyStage.setAttribute("aria-hidden", "true");
-      showStoryTitleStage();
-    }, 520);
+    // Activate Stage 3 underneath Stage 2 first so there is zero white/page flash
+    showStoryTitleStage();
+    requestAnimationFrame(() => {
+      familyStage.classList.add("is-leaving");
+      setTimeout(() => {
+        familyStage.classList.remove("is-active", "is-leaving");
+        familyStage.setAttribute("aria-hidden", "true");
+      }, 560);
+    });
   };
 
   const sayHiAndEnter = (e) => {
@@ -254,34 +257,37 @@ function initThreeStageWelcome() {
     sessionStorage.setItem(STORAGE_KEY, "1");
 
     setTimeout(() => {
-      splash.classList.add("is-leaving");
-      setTimeout(() => {
-        splash.classList.add("is-hidden");
+      if (familyStage) {
+        // Reveal Stage 2 underneath Stage 1 BEFORE fading Stage 1 out (no glitch/flash!)
+        familyStage.classList.add("is-active");
+        familyStage.setAttribute("aria-hidden", "false");
 
-        if (familyStage) {
-          familyStage.classList.add("is-active");
-          familyStage.setAttribute("aria-hidden", "false");
+        let famDone = false;
+        const famDoneOnce = () => {
+          if (famDone) return;
+          famDone = true;
+          finishFamilyToStoryTitle();
+        };
+        const famTimer = setTimeout(famDoneOnce, 3200);
+        familyStage.addEventListener(
+          "click",
+          () => {
+            clearTimeout(famTimer);
+            famDoneOnce();
+          },
+          { once: true }
+        );
+      } else {
+        showStoryTitleStage();
+      }
 
-          let famDone = false;
-          const famDoneOnce = () => {
-            if (famDone) return;
-            famDone = true;
-            finishFamilyToStoryTitle();
-          };
-          const famTimer = setTimeout(famDoneOnce, 3100);
-          familyStage.addEventListener(
-            "click",
-            () => {
-              clearTimeout(famTimer);
-              famDoneOnce();
-            },
-            { once: true }
-          );
-        } else {
-          showStoryTitleStage();
-        }
-      }, 480);
-    }, 650);
+      requestAnimationFrame(() => {
+        splash.classList.add("is-leaving");
+        setTimeout(() => {
+          splash.classList.add("is-hidden");
+        }, 560);
+      });
+    }, 620);
   };
 
   enterBtn?.addEventListener("click", sayHiAndEnter);

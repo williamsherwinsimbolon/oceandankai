@@ -707,6 +707,6 @@ function initChristmasInteractions() {
   santaBtn?.addEventListener("click", () => {
     const rect = santaBtn.getBoundingClientRect();
     spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    showToast("🎅 Ho Ho Ho! Selamat Natal untuk Keluarga Ocean Simbolon!");
+    showToast("🎅 Ho Ho Ho! Selamat Natal untuk Keluarga Ocean dan Kai!");
   });
 }

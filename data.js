@@ -1,4 +1,4 @@
-// Data Keluarga Ocean Simbolon
+// Data Keluarga Ocean dan Kai
 // Silakan ubah teks, tanggal, hobi, atau tambahkan path foto asli (mis. "images/sherwin.jpg") di sini.
 
 const FAMILY_DATA = {
@@ -15,7 +15,7 @@ const FAMILY_DATA = {
       birthInfo: "Merak, 31 Agustus 1995",
       shortBio: "Kepala keluarga yang menjadi teladan, pelindung, dan sahabat terbaik bagi istri serta kedua anaknya.",
       fullBio:
-        "William Sherwin Simbolon, akrab disapa Sherwin, adalah pilar utama dalam Keluarga Ocean Simbolon. Dengan ketenangan, tanggung jawab, dan kasih sayang, beliau membimbing keluarga agar selalu bertumbuh dalam kehangatan dan kebersamaan.",
+        "William Sherwin Simbolon, akrab disapa Sherwin, adalah pilar utama dalam Keluarga Ocean dan Kai. Dengan ketenangan, tanggung jawab, dan kasih sayang, beliau membimbing keluarga agar selalu bertumbuh dalam kehangatan dan kebersamaan.",
       highlights: [
         { label: "Tempat, Tanggal Lahir", value: "Merak, 31 Agustus 1995" },
         { label: "Peran", value: "Ayah & Kepala Keluarga" },
@@ -75,7 +75,7 @@ const FAMILY_DATA = {
       birthInfo: "Tangerang, 11 November 2026",
       shortBio: "Putra kedua yang menggemaskan dan selalu membawa kebahagiaan hangat di tengah keluarga.",
       fullBio:
-        "Kai Nicanor Simbolon, akrab disapa Kai, adalah anak kedua laki-laki yang melengkapi kebahagiaan Keluarga Ocean Simbolon. Dengan energi dan senyumnya yang hangat, Kai menjadi teman bermain terbaik bagi Kakak Ocean serta sumber keceriaan bagi Ayah dan Ibu.",
+        "Kai Nicanor Simbolon, akrab disapa Kai, adalah anak kedua laki-laki yang melengkapi kebahagiaan Keluarga Ocean dan Kai. Dengan energi dan senyumnya yang hangat, Kai menjadi teman bermain terbaik bagi Kakak Ocean serta sumber keceriaan bagi Ayah dan Ibu.",
       highlights: [
         { label: "Tempat, Tanggal Lahir", value: "Tangerang, 11 November 2026" },
         { label: "Peran", value: "Anak Kedua (Adik)" },
@@ -184,7 +184,7 @@ const FAMILY_DATA = {
     {
       id: "g1",
       title: "Momen Natal Bersama #1",
-      caption: "Kehangatan dan senyum Keluarga Ocean Simbolon.",
+      caption: "Kehangatan dan senyum Keluarga Ocean dan Kai.",
       photo: "images/galeri/galeri-1.jpg",
       featured: true
     },
@@ -221,7 +221,7 @@ const FAMILY_DATA = {
     {
       id: "g7",
       title: "Momen Natal Bersama #7",
-      caption: "Selamat Natal dari Keluarga Ocean Simbolon.",
+      caption: "Selamat Natal dari Keluarga Ocean dan Kai.",
       photo: "images/galeri/galeri-7.jpg"
     },
     {
