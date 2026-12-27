@@ -24,7 +24,7 @@ const BIBLE_STORIES = [
   {
     id: "kain-dan-habel",
     episode: "Cerita #02",
-    publishDate: "2026-12-28",
+    publishDate: "2026-12-27",
     dateLabel: "Cerita Hari Ini",
     category: "Kasih & Ketulusan",
     title: "Kain & Habel",
