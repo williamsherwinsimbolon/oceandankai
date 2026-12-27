@@ -1,5 +1,9 @@
 // Cerita Alkitab Harian — Ocean & Kai
-// Untuk menambah cerita baru setiap hari, cukup tambahkan objek baru di PALING ATAS array BIBLE_STORIES di bawah ini.
+// AUTO-SCHEDULER (WIB / Asia/Jakarta):
+// Tambahkan cerita baru kapan saja dan isi `publishDate: "YYYY-MM-DD"` (contoh: "2026-12-28").
+// - Cerita yang tanggalnya belum tiba otomatis disembunyikan sampai jam 00:00 WIB di tanggal tersebut.
+// - Saat tanggalnya tiba, cerita otomatis naik jadi "Hari Ini" & cerita lama turun ke "Cerita Sebelumnya".
+// - Untuk preview cerita yang masih terjadwal, buka: https://oceankai.my.id/?preview=1
 
 const STORY_CHARACTERS = {
   ocean: {
@@ -18,9 +22,102 @@ const STORY_CHARACTERS = {
 
 const BIBLE_STORIES = [
   {
+    id: "kain-dan-habel",
+    episode: "Cerita #02",
+    publishDate: "2026-12-28",
+    dateLabel: "Cerita Hari Ini",
+    category: "Kasih & Ketulusan",
+    title: "Kain & Habel",
+    subtitle: "Saat rasa iri membuat seorang kakak lupa menyayangi adiknya sendiri.",
+    bibleBook: "Kejadian 4:1–16",
+    dialogue: [
+      {
+        speaker: "ocean",
+        text: "Kai, tahu nggak? Hari ini Kakak mau cerita tentang dua kakak-beradik pertama di Alkitab. Namanya Kain dan Habel!"
+      },
+      {
+        speaker: "kai",
+        text: "Wah, kayak kita ya, Kak? Kakak sama Adik?"
+      },
+      {
+        speaker: "ocean",
+        text: "Iya, mirip kita! Kain itu kakaknya, dia suka berkebun. Kalau Habel itu adiknya, dia gembala domba.",
+        illustration: {
+          src: "images/stories/kain-habel-1.jpg",
+          alt: "Ilustrasi Kain yang berkebun dan Habel yang menggembalakan domba",
+          caption: "Kain merawat kebun dan hasil taninya, sementara Habel menggembalakan kawanan domba."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Terus mereka akur nggak, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Awalnya akur. Suatu hari, mereka berdua kasih persembahan buat Tuhan. Habel kasih yang paling bagus dengan hati tulus, tapi Kain kasih seadanya aja."
+      },
+      {
+        speaker: "kai",
+        text: "Tuhan lebih senang punya siapa?"
+      },
+      {
+        speaker: "ocean",
+        text: "Tuhan senang banget lihat hati Habel yang tulus! Eh, tapi Kain malah jadi sedih dan iri berat sama adiknya.",
+        illustration: {
+          src: "images/stories/kain-habel-2.jpg",
+          alt: "Ilustrasi persembahan Habel yang diterima Tuhan dan Kain yang merasa iri",
+          caption: "Habel memberikan persembahan terbaik dengan hati tulus, sementara Kain mulai dipenuhi rasa iri."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Loh, kenapa nggak ikut senang aja buat Habel?"
+      },
+      {
+        speaker: "ocean",
+        text: "Nah, itu dia, Kai. Tuhan sebenarnya sudah ingatkan Kain baik-baik supaya nggak membiarkan rasa marah menguasai hatinya. Tapi Kain nggak mau dengar."
+      },
+      {
+        speaker: "kai",
+        text: "Terus Kain ngapain, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Waktu mereka lagi di padang, Kain nggak bisa nahan emosinya. Akhirnya dia menyakiti adiknya sampai Habel pergi untuk selamanya.",
+        illustration: {
+          src: "images/stories/kain-habel-3.jpg",
+          alt: "Ilustrasi Kain duduk sedih di padang di samping tongkat gembala Habel",
+          caption: "Kesedihan yang mendalam saat rasa iri dan amarah dibiarkan menguasai hati."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Hah… kasihan banget Habel ya, Kak."
+      },
+      {
+        speaker: "ocean",
+        text: "Iya, Kai. Tuhan sedih sekali lihat apa yang terjadi. Dari cerita ini kita belajar: selalu beri yang terbaik dengan hati tulus, dan jangan sampai rasa iri bikin kita lupa menyayangi saudara sendiri."
+      },
+      {
+        speaker: "kai",
+        text: "Aku nggak mau iri ah, Kak. Aku sayang Kak Ocean!"
+      },
+      {
+        speaker: "ocean",
+        text: "Kakak juga sayang Kai! Yuk, kita saling jagain ya."
+      }
+    ],
+    conclusion:
+      "Dari cerita Kain dan Habel, kita belajar untuk selalu memberikan yang terbaik kepada Tuhan dengan hati yang tulus, serta menjaga hati kita dari rasa iri dan marah agar kasih kepada saudara dan sesama tetap terjaga.",
+    verse:
+      "\"Apakah mukamu tidak akan berseri, jika engkau berbuat baik? Tetapi jika engkau tidak berbuat baik, dosa sudah mengintip di depan pintu; ia sangat menggoda engkau, tetapi engkau harus berkuasa atasnya.\"",
+    verseRef: "Kejadian 4:7"
+  },
+  {
     id: "daud-dan-goliat",
     episode: "Cerita #01",
-    dateLabel: "Cerita Hari Ini",
+    publishDate: "2026-12-26",
+    dateLabel: "Cerita Sebelumnya",
     category: "Keberanian & Iman",
     title: "Daud & Goliat",
     subtitle: "Saat anak muda penggembala domba maju menghadapi raksasa dengan iman kepada Tuhan.",

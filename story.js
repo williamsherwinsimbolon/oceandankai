@@ -1,11 +1,56 @@
+function getTodayWIB() {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jakarta",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date());
+  } catch {
+    const now = new Date();
+    const wib = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+    return wib.toISOString().slice(0, 10);
+  }
+}
+
+function formatDateID(dateStr) {
+  if (!dateStr) return "";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || !m || !d) return dateStr;
+  const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  return `${d} ${months[m - 1]} ${y}`;
+}
+
+function getActiveStories() {
+  if (typeof BIBLE_STORIES === "undefined" || !BIBLE_STORIES.length) return [];
+
+  const todayWIB = getTodayWIB();
+  const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+
+  const withStatus = BIBLE_STORIES.map((story) => ({
+    ...story,
+    isScheduled: Boolean(story.publishDate && story.publishDate > todayWIB)
+  }));
+
+  const filtered = isPreview
+    ? withStatus
+    : withStatus.filter((story) => !story.isScheduled);
+
+  const list = filtered.length ? filtered : [withStatus[withStatus.length - 1]];
+
+  return list.sort((a, b) => (b.publishDate || "").localeCompare(a.publishDate || ""));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  initThreeStageWelcome();
+  const activeStories = getActiveStories();
+
+  initThreeStageWelcome(activeStories[0]);
   initStorySnowfall();
 
-  if (typeof BIBLE_STORIES === "undefined" || !BIBLE_STORIES.length) return;
+  if (!activeStories.length) return;
 
   let currentStoryIndex = 0;
 
@@ -48,12 +93,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderTabs = () => {
     if (!tabsEl) return;
-    if (BIBLE_STORIES.length <= 1) {
+    if (activeStories.length <= 1) {
       tabsEl.innerHTML = "";
       return;
     }
-    tabsEl.innerHTML = BIBLE_STORIES.map(
-      (story, idx) => `
+    tabsEl.innerHTML = activeStories.map(
+      (story, idx) => {
+        const prefix = story.isScheduled
+          ? `Terjadwal (${formatDateID(story.publishDate)})`
+          : idx === 0
+            ? "Hari Ini"
+            : "Cerita Sebelumnya";
+        return `
       <button
         type="button"
         class="story-tab${idx === currentStoryIndex ? " is-active" : ""}"
@@ -61,20 +112,24 @@ document.addEventListener("DOMContentLoaded", () => {
         aria-selected="${idx === currentStoryIndex}"
         data-story-idx="${idx}"
       >
-        ${story.episode} &middot; ${story.title}
+        ${prefix} &middot; ${story.title}
       </button>
-    `
+    `;
+      }
     ).join("");
   };
 
   const renderStory = (idx) => {
     currentStoryIndex = idx;
-    const story = BIBLE_STORIES[currentStoryIndex];
+    const story = activeStories[currentStoryIndex];
     if (!story) return;
+
+    const dateText = story.publishDate ? ` · ${formatDateID(story.publishDate)}` : "";
+    const statusText = story.isScheduled ? " · [Preview Terjadwal]" : "";
 
     if (titleEl) titleEl.textContent = story.title;
     if (subtitleEl) subtitleEl.textContent = story.subtitle;
-    if (metaEl) metaEl.textContent = `${story.episode} · ${story.bibleBook}`;
+    if (metaEl) metaEl.textContent = `${story.episode} · ${story.bibleBook}${dateText}${statusText}`;
     if (conclusionEl) conclusionEl.textContent = story.conclusion;
     if (verseEl) verseEl.textContent = story.verse;
     if (verseRefEl) verseRefEl.textContent = `— ${story.verseRef}`;
@@ -128,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   copyBtn?.addEventListener("click", async () => {
-    const story = BIBLE_STORIES[currentStoryIndex];
+    const story = activeStories[currentStoryIndex];
     const text = `Cerita Alkitab Ocean & Kai — ${story.title}\n\nSimpulan:\n${story.conclusion}\n\n${story.verse} — ${story.verseRef}`;
     try {
       await navigator.clipboard.writeText(text);
@@ -141,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStory(0);
 });
 
-function initThreeStageWelcome() {
+function initThreeStageWelcome(todayStory) {
   const splash = document.getElementById("welcomeSplash");
   const familyStage = document.getElementById("familyIntroStage");
   const storyStage = document.getElementById("storyIntroStage");
@@ -154,11 +209,10 @@ function initThreeStageWelcome() {
 
   if (!splash) return;
 
-  // Populate Stage 3 title card dynamically from today's story
-  if (typeof BIBLE_STORIES !== "undefined" && BIBLE_STORIES.length) {
-    const today = BIBLE_STORIES[0];
-    if (introStoryTitle) introStoryTitle.textContent = today.title;
-    if (introStoryMeta) introStoryMeta.textContent = `${today.bibleBook} · Ocean & Kai`;
+  // Populate Stage 3 title card dynamically from today's active scheduled story
+  if (todayStory) {
+    if (introStoryTitle) introStoryTitle.textContent = todayStory.title;
+    if (introStoryMeta) introStoryMeta.textContent = `${todayStory.bibleBook} · Ocean & Kai`;
   }
 
   const STORAGE_KEY = "oceanSimbolon_welcomed_v4";
@@ -312,18 +366,25 @@ function initStorySnowfall() {
   let height = 0;
   let flakes = [];
 
+  const palette = [
+    "rgba(96, 165, 250, 0.42)",  // sky blue
+    "rgba(244, 114, 182, 0.36)", // soft pink
+    "rgba(251, 191, 36, 0.42)",  // sunny yellow
+    "rgba(52, 211, 153, 0.36)"   // soft mint
+  ];
+
   const createFlakes = () => {
-    const count = Math.min(Math.floor(window.innerWidth / 14), 95);
-    flakes = Array.from({ length: count }, () => ({
+    const count = Math.min(Math.floor(window.innerWidth / 22), 55);
+    flakes = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.6 + 1.1,
-      speedY: Math.random() * 1.1 + 0.45,
-      swayAmp: Math.random() * 0.85 + 0.25,
-      swaySpeed: Math.random() * 0.015 + 0.005,
+      r: Math.random() * 4.5 + 2.4,
+      speedY: -(Math.random() * 0.55 + 0.22), // gently floats upward like kids' bubbles & stars
+      swayAmp: Math.random() * 0.65 + 0.2,
+      swaySpeed: Math.random() * 0.012 + 0.004,
       phase: Math.random() * Math.PI * 2,
-      opacity: Math.random() * 0.6 + 0.25,
-      isCrystal: Math.random() < 0.16
+      color: palette[i % palette.length],
+      isStar: Math.random() < 0.38
     }));
   };
 
@@ -337,18 +398,19 @@ function initStorySnowfall() {
     createFlakes();
   };
 
-  const drawCrystal = (x, y, r) => {
+  const drawStar = (x, y, r) => {
     ctx.save();
     ctx.translate(x, y);
-    ctx.strokeStyle = ctx.fillStyle;
-    ctx.lineWidth = 0.9;
-    for (let i = 0; i < 3; i++) {
-      ctx.beginPath();
-      ctx.moveTo(-r * 1.6, 0);
-      ctx.lineTo(r * 1.6, 0);
-      ctx.stroke();
-      ctx.rotate(Math.PI / 3);
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const angle = (i * Math.PI) / 2;
+      const nextAngle = angle + Math.PI / 4;
+      if (i === 0) ctx.moveTo(Math.cos(angle) * r * 1.4, Math.sin(angle) * r * 1.4);
+      else ctx.lineTo(Math.cos(angle) * r * 1.4, Math.sin(angle) * r * 1.4);
+      ctx.lineTo(Math.cos(nextAngle) * r * 0.45, Math.sin(nextAngle) * r * 0.45);
     }
+    ctx.closePath();
+    ctx.fill();
     ctx.restore();
   };
 
@@ -361,16 +423,16 @@ function initStorySnowfall() {
       f.y += f.speedY;
       f.x += Math.sin(f.phase) * f.swayAmp;
 
-      if (f.y > height + 10) {
-        f.y = -10;
+      if (f.y < -14) {
+        f.y = height + 14;
         f.x = Math.random() * width;
       }
-      if (f.x > width + 10) f.x = -10;
-      if (f.x < -10) f.x = width + 10;
+      if (f.x > width + 14) f.x = -14;
+      if (f.x < -14) f.x = width + 14;
 
-      ctx.fillStyle = `rgba(96, 165, 250, ${f.opacity * 0.55})`;
-      if (f.isCrystal) {
-        drawCrystal(f.x, f.y, f.r);
+      ctx.fillStyle = f.color;
+      if (f.isStar) {
+        drawStar(f.x, f.y, f.r);
       } else {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
