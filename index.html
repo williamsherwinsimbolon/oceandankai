@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="story.css?v=12" />
+  <link rel="stylesheet" href="story.css?v=14" />
 </head>
 
 <body>
@@ -248,6 +248,10 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="xmas-toggle music-toggle" id="musicToggle" aria-pressed="false" title="Nyalakan / Matikan Musik Latar">
+          <span class="music-icon" aria-hidden="true">🔇</span>
+          <span class="music-label">Musik</span>
+        </button>
         <button type="button" class="xmas-toggle" id="xmasToggle" aria-pressed="true" title="Matikan / Nyalakan Animasi Latar">
           <span aria-hidden="true">🎈</span> Animasi
         </button>
@@ -334,8 +338,10 @@
     </div>
   </footer>
 
-  <script src="stories.js?v=10"></script>
-  <script src="story.js?v=9"></script>
+  <audio id="storyBgm" src="audio/story-bgm.mp3?v=2" loop preload="auto" autoplay></audio>
+
+  <script src="stories.js?v=13"></script>
+  <script src="story.js?v=12"></script>
 </body>
 
 </html>

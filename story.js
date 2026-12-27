@@ -24,21 +24,10 @@ function formatDateID(dateStr) {
 function getActiveStories() {
   if (typeof BIBLE_STORIES === "undefined" || !BIBLE_STORIES.length) return [];
 
-  const todayWIB = getTodayWIB();
-  const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
-
-  const withStatus = BIBLE_STORIES.map((story) => ({
-    ...story,
-    isScheduled: Boolean(story.publishDate && story.publishDate > todayWIB)
-  }));
-
-  const filtered = isPreview
-    ? withStatus
-    : withStatus.filter((story) => !story.isScheduled);
-
-  const list = filtered.length ? filtered : [withStatus[withStatus.length - 1]];
-
-  return list.sort((a, b) => (b.publishDate || "").localeCompare(a.publishDate || ""));
+  // Scheduler dimatikan: semua cerita langsung tampil (diurutkan terbaru di atas)
+  return BIBLE_STORIES
+    .map((story) => ({ ...story, isScheduled: false }))
+    .sort((a, b) => (b.publishDate || "").localeCompare(a.publishDate || ""));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -49,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initThreeStageWelcome(activeStories[0]);
   initStorySnowfall();
+  initStoryMusic();
 
   if (!activeStories.length) return;
 
@@ -137,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
     chatFeedEl.innerHTML = story.dialogue
       .map((line) => {
         const char = STORY_CHARACTERS[line.speaker] || STORY_CHARACTERS.ocean;
-        const isOcean = line.speaker === "ocean";
+        const speakerClass = `is-${line.speaker || "ocean"}`;
         const sceneHTML = line.illustration
           ? `
           <figure class="story-scene">
@@ -148,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
           : "";
 
         return `
-          <div class="dialogue-row ${isOcean ? "is-ocean" : "is-kai"}">
+          <div class="dialogue-row ${speakerClass}">
             <div class="dialogue-avatar">
               <img src="${char.avatar}" alt="${char.name}" loading="lazy" />
             </div>
@@ -464,4 +454,134 @@ function initStorySnowfall() {
       ctx.clearRect(0, 0, width, height);
     }
   });
+}
+
+function initStoryMusic() {
+  const audio = document.getElementById("storyBgm");
+  const toggleBtn = document.getElementById("musicToggle");
+  const toastEl = document.getElementById("storyToast");
+  if (!audio || !toggleBtn) return;
+
+  const iconEl = toggleBtn.querySelector(".music-icon");
+  const PREF_KEY = "oceanSimbolon_bgm_off";
+  const TARGET_VOLUME = 0.10; // Volume sangat pelan & lembut saat membaca
+
+  audio.loop = true;
+  audio.volume = 0;
+
+  let isPlaying = false;
+  let userTurnedOff = localStorage.getItem(PREF_KEY) === "1";
+  let fadeTimer = null;
+  let toastTimer = null;
+
+  const showMusicToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  };
+
+  const updateButtonUI = (playing) => {
+    toggleBtn.setAttribute("aria-pressed", String(playing));
+    toggleBtn.classList.toggle("is-playing", playing);
+    if (iconEl) iconEl.textContent = playing ? "🎵" : "🔇";
+  };
+
+  const fadeTo = (target, durationMs = 1000, onDone) => {
+    clearInterval(fadeTimer);
+    const steps = 20;
+    const stepMs = Math.max(20, Math.round(durationMs / steps));
+    const startVol = audio.volume;
+    const delta = (target - startVol) / steps;
+    let currentStep = 0;
+
+    fadeTimer = setInterval(() => {
+      currentStep += 1;
+      if (currentStep >= steps) {
+        audio.volume = Math.max(0, Math.min(1, target));
+        clearInterval(fadeTimer);
+        if (onDone) onDone();
+      } else {
+        audio.volume = Math.max(0, Math.min(1, startVol + delta * currentStep));
+      }
+    }, stepMs);
+  };
+
+  const startMusic = async () => {
+    if (isPlaying) return true;
+    try {
+      audio.volume = 0;
+      await audio.play();
+      isPlaying = true;
+      updateButtonUI(true);
+      fadeTo(TARGET_VOLUME, 1200);
+      return true;
+    } catch {
+      updateButtonUI(false);
+      return false;
+    }
+  };
+
+  const stopMusic = () => {
+    isPlaying = false;
+    updateButtonUI(false);
+    fadeTo(0, 350, () => {
+      audio.pause();
+    });
+  };
+
+  // Toggle manual On/Off
+  toggleBtn.addEventListener("click", async () => {
+    if (isPlaying) {
+      userTurnedOff = true;
+      localStorage.setItem(PREF_KEY, "1");
+      stopMusic();
+      showMusicToast("Musik dimatikan");
+    } else {
+      userTurnedOff = false;
+      localStorage.removeItem(PREF_KEY);
+      const ok = await startMusic();
+      if (ok) showMusicToast("Musik dinyalakan");
+    }
+  });
+
+  // Otomatis mulai langsung saat halaman dibuka (dan fallback di sentuhan/klik pertama jika browser memblokir autoplay)
+  const tryAutoStart = async () => {
+    if (userTurnedOff || isPlaying) return;
+    await startMusic();
+  };
+
+  const enterBtn = document.getElementById("welcomeEnterBtn");
+  enterBtn?.addEventListener("click", tryAutoStart);
+
+  const onFirstGesture = async (e) => {
+    if (e.target.closest("#musicToggle")) return;
+    await tryAutoStart();
+    if (isPlaying) {
+      document.removeEventListener("pointerdown", onFirstGesture);
+      document.removeEventListener("touchstart", onFirstGesture);
+      document.removeEventListener("keydown", onFirstGesture);
+    }
+  };
+  document.addEventListener("pointerdown", onFirstGesture, { passive: true });
+  document.addEventListener("touchstart", onFirstGesture, { passive: true });
+  document.addEventListener("keydown", onFirstGesture, { passive: true });
+
+  // Jeda sementara saat tab/aplikasi tidak aktif agar ramah di HP
+  document.addEventListener("visibilitychange", () => {
+    if (!isPlaying) return;
+    if (document.hidden) {
+      audio.pause();
+    } else if (!userTurnedOff) {
+      audio.play().catch(() => {});
+    }
+  });
+
+  updateButtonUI(false);
+
+  // Langsung coba putar musik saat pertama kali halaman dibuka
+  if (!userTurnedOff) {
+    tryAutoStart();
+  }
 }
