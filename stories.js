@@ -9,13 +9,13 @@ const STORY_CHARACTERS = {
   ocean: {
     name: "Ocean",
     role: "Kakak • Pencerita",
-    avatar: "images/char-ocean-face.png",
+    avatar: "images/char-ocean-face.png?v=2",
     color: "pink"
   },
   kai: {
     name: "Kai",
     role: "Adik • Penanya",
-    avatar: "images/char-kai-face.png",
+    avatar: "images/char-kai-face.png?v=2",
     color: "blue"
   }
 };
