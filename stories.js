@@ -1,11 +1,19 @@
 // Cerita Alkitab Harian — Ocean & Kai
-// AUTO-SCHEDULER (WIB / Asia/Jakarta):
-// Tambahkan cerita baru kapan saja dan isi `publishDate: "YYYY-MM-DD"` (contoh: "2026-12-28").
-// - Cerita yang tanggalnya belum tiba otomatis disembunyikan sampai jam 00:00 WIB di tanggal tersebut.
-// - Saat tanggalnya tiba, cerita otomatis naik jadi "Hari Ini" & cerita lama turun ke "Cerita Sebelumnya".
-// - Untuk preview cerita yang masih terjadwal, buka: https://oceankai.my.id/?preview=1
+// Semua cerita di daftar ini langsung tampil (diurutkan berdasarkan `publishDate` terbaru di atas).
 
 const STORY_CHARACTERS = {
+  daddy: {
+    name: "Daddy",
+    role: "Ayah • Sherwin",
+    avatar: "images/char-daddy-face.png",
+    color: "amber"
+  },
+  mommy: {
+    name: "Mommy",
+    role: "Ibu • Ester",
+    avatar: "images/char-mami-face.png",
+    color: "green"
+  },
   ocean: {
     name: "Ocean",
     role: "Kakak • Pencerita",
@@ -21,6 +29,106 @@ const STORY_CHARACTERS = {
 };
 
 const BIBLE_STORIES = [
+  {
+    id: "daniel-di-gua-singa",
+    episode: "Cerita #03",
+    publishDate: "2026-12-28",
+    dateLabel: "Cerita Hari Ini",
+    category: "Kesetiaan & Doa",
+    title: "Daniel di Gua Singa",
+    subtitle: "Saat kesetiaan berdoa membuat Daniel tetap tenang dan dilindungi Tuhan di tengah gua singa.",
+    bibleBook: "Daniel 6:1–29",
+    dialogue: [
+      {
+        speaker: "ocean",
+        text: "Kai, hari ini Kakak punya cerita seru banget! Tentang seseorang yang tetap rajin berdoa walaupun dilarang. Namanya Daniel!"
+      },
+      {
+        speaker: "kai",
+        text: "Wah, kenapa dia dilarang berdoa, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Jadi begini, Kai. Daniel itu orang yang jujur, pintar, dan disayang banget sama Raja Darius. Nah, gara-gara itu, ada beberapa pejabat istana yang iri sama Daniel."
+      },
+      {
+        speaker: "kai",
+        text: "Ih, iri lagi kayak cerita kemarin ya?"
+      },
+      {
+        speaker: "ocean",
+        text: "Betul! Mereka cari-cari kesalahan Daniel, tapi nggak ketemu karena Daniel selalu jujur. Akhirnya mereka bikin jebakan: mereka bujuk raja bikin aturan baru supaya selama 30 hari, semua orang nggak boleh berdoa ke siapa pun kecuali ke raja!"
+      },
+      {
+        speaker: "kai",
+        text: "Hah? Kalau ada yang tetap berdoa ke Tuhan gimana, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Hukumannya serem banget, Kai—bakal dilempar ke gua singa! Tapi Daniel nggak takut. Seperti biasanya, dia pulang ke kamar, buka jendela, lalu tetap berdoa dan mengucap syukur kepada Tuhan tiga kali sehari.",
+        illustration: {
+          src: "images/stories/daniel-singa-1.jpg",
+          alt: "Ilustrasi Daniel berlutut berdoa dengan tenang di dekat jendela kamarnya",
+          caption: "Daniel tetap setia berdoa dan mengucap syukur kepada Tuhan tiga kali sehari di dekat jendela kamarnya."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Wah, berani banget Daniel! Terus orang-orang yang iri itu lihat?"
+      },
+      {
+        speaker: "ocean",
+        text: "Iya, mereka langsung ngadu ke raja. Sebenarnya Raja Darius sedih banget dan nggak mau menghukum Daniel, tapi aturan kerajaan nggak bisa dibatalkan. Akhirnya Daniel dimasukkan ke dalam gua singa yang gelap."
+      },
+      {
+        speaker: "kai",
+        text: "Aduh, singanya kan galak banget, Kak! Daniel digigit nggak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Nah, ini mukjizatnya! Sepanjang malam raja nggak bisa tidur karena khawatir. Pas pagi-pagi raja lari ke gua singa dan manggil, \"Daniel, apakah Allahmu sanggup menyelamatkan engkau?\" Ternyata Daniel menjawab dengan tenang kalau dia baik-baik saja!"
+      },
+      {
+        speaker: "kai",
+        text: "Kok bisa, Kak?! Singanya lagi tidur semua ya?"
+      },
+      {
+        speaker: "ocean",
+        text: "Tuhan mengutus malaikat-Nya untuk menutup mulut semua singa itu, Kai! Jadi singa-singa yang galak itu cuma duduk tenang dan nggak menyakiti Daniel sedikit pun.",
+        illustration: {
+          src: "images/stories/daniel-singa-2.jpg",
+          alt: "Ilustrasi Daniel di dalam gua singa yang dijaga malaikat Tuhan sementara singa-singa duduk tenang",
+          caption: "Tuhan mengutus malaikat-Nya untuk menjaga Daniel sehingga semua singa duduk tenang di dalam gua."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Waaah, keren banget Tuhan! Terus Daniel dikeluarkan dari gua?"
+      },
+      {
+        speaker: "ocean",
+        text: "Iya! Raja Darius senang sekali melihat Daniel keluar tanpa luka sedikit pun. Sejak hari itu, raja memuji Tuhan-nya Daniel dan menyuruh semua orang menghormati Tuhan yang hidup.",
+        illustration: {
+          src: "images/stories/daniel-singa-3.jpg",
+          alt: "Ilustrasi Raja Darius menyambut Daniel yang keluar dari gua singa dengan selamat di pagi hari",
+          caption: "Raja Darius bersukacita menyambut Daniel yang keluar dari gua singa dengan selamat tanpa luka sedikit pun."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Aku juga mau rajin berdoa kayak Daniel ah, Kak! Biar selalu dijaga Tuhan."
+      },
+      {
+        speaker: "ocean",
+        text: "Aamiin! Yuk, kita jangan pernah malas berdoa, baik waktu senang maupun waktu lagi takut ya, Kai."
+      }
+    ],
+    conclusion:
+      "Dari cerita Daniel di gua singa, kita belajar untuk tetap setia berdoa dan percaya kepada Tuhan dalam keadaan apa pun. Saat kita mengandalkan Tuhan dengan sepenuh hati, Tuhan sanggup menjaga dan menolong kita bahkan di situasi yang paling menakutkan sekalipun.",
+    verse:
+      "\"Allahku telah mengutus malaikat-Nya untuk mengatupkan mulut singa-singa itu, sehingga mereka tidak mengapa-apakan aku, karena ternyata aku tak bersalah di hadapan-Nya.\"",
+    verseRef: "Daniel 6:23"
+  },
   {
     id: "kain-dan-habel",
     episode: "Cerita #02",

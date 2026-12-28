@@ -470,6 +470,7 @@ function initStoryMusic() {
   audio.volume = 0;
 
   let isPlaying = false;
+  let isStarting = false;
   let userTurnedOff = localStorage.getItem(PREF_KEY) === "1";
   let fadeTimer = null;
   let toastTimer = null;
@@ -509,7 +510,8 @@ function initStoryMusic() {
   };
 
   const startMusic = async () => {
-    if (isPlaying) return true;
+    if (isPlaying || isStarting) return isPlaying;
+    isStarting = true;
     try {
       audio.volume = 0;
       await audio.play();
@@ -520,6 +522,8 @@ function initStoryMusic() {
     } catch {
       updateButtonUI(false);
       return false;
+    } finally {
+      isStarting = false;
     }
   };
 
