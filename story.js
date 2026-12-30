@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const activeStories = getActiveStories();
 
-  initThreeStageWelcome(activeStories[0]);
+  initWelcomeSplash();
   initStorySnowfall();
   initStoryMusic();
 
@@ -186,27 +186,24 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStory(0);
 });
 
-function initThreeStageWelcome(todayStory) {
+function initWelcomeSplash() {
   const splash = document.getElementById("welcomeSplash");
-  const familyStage = document.getElementById("familyIntroStage");
-  const storyStage = document.getElementById("storyIntroStage");
   const stickerBtn = document.getElementById("welcomeStickerBtn");
   const enterBtn = document.getElementById("welcomeEnterBtn");
   const bubble = document.getElementById("stickerBubble");
   const bubbleText = document.getElementById("stickerBubbleText");
-  const introStoryTitle = document.getElementById("introStoryTitle");
-  const introStoryMeta = document.getElementById("introStoryMeta");
 
   if (!splash) return;
 
-  // Populate Stage 3 title card dynamically from today's active scheduled story
-  if (todayStory) {
-    if (introStoryTitle) introStoryTitle.textContent = todayStory.title;
-    if (introStoryMeta) introStoryMeta.textContent = `${todayStory.bibleBook} · Ocean & Kai`;
+  const STORAGE_KEY = "oceanSimbolon_welcomed_v5";
+  let alreadyWelcomed = false;
+  try {
+    alreadyWelcomed = localStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    alreadyWelcomed = false;
   }
 
-  const STORAGE_KEY = "oceanSimbolon_welcomed_v4";
-  if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+  if (alreadyWelcomed) {
     splash.classList.add("is-hidden");
     return;
   }
@@ -234,60 +231,6 @@ function initThreeStageWelcome(todayStory) {
     if (bubbleText) bubbleText.textContent = msg;
   };
 
-  const finishToStoryPage = () => {
-    if (!storyStage) {
-      document.body.style.overflow = "";
-      return;
-    }
-    storyStage.classList.add("is-leaving");
-    document.body.style.overflow = "";
-    setTimeout(() => {
-      storyStage.classList.remove("is-active", "is-leaving");
-      storyStage.setAttribute("aria-hidden", "true");
-    }, 580);
-  };
-
-  const showStoryTitleStage = () => {
-    if (!storyStage) {
-      document.body.style.overflow = "";
-      return;
-    }
-    storyStage.classList.add("is-active");
-    storyStage.setAttribute("aria-hidden", "false");
-
-    let done = false;
-    const doneOnce = () => {
-      if (done) return;
-      done = true;
-      finishToStoryPage();
-    };
-    const timer = setTimeout(doneOnce, 2500);
-    storyStage.addEventListener(
-      "click",
-      () => {
-        clearTimeout(timer);
-        doneOnce();
-      },
-      { once: true }
-    );
-  };
-
-  const finishFamilyToStoryTitle = () => {
-    if (!familyStage) {
-      showStoryTitleStage();
-      return;
-    }
-    // Activate Stage 3 underneath Stage 2 first so there is zero white/page flash
-    showStoryTitleStage();
-    requestAnimationFrame(() => {
-      familyStage.classList.add("is-leaving");
-      setTimeout(() => {
-        familyStage.classList.remove("is-active", "is-leaving");
-        familyStage.setAttribute("aria-hidden", "true");
-      }, 560);
-    });
-  };
-
   const sayHiAndEnter = (e) => {
     e.stopPropagation();
     if (entering) return;
@@ -298,40 +241,19 @@ function initThreeStageWelcome(todayStory) {
     bubble?.classList.add("said-hi");
     if (bubbleText) bubbleText.textContent = "Hai! Selamat Datang! ✨";
 
-    sessionStorage.setItem(STORAGE_KEY, "1");
+    try {
+      localStorage.setItem(STORAGE_KEY, "1");
+    } catch {
+      // ignore storage errors in restricted browsing modes
+    }
 
     setTimeout(() => {
-      if (familyStage) {
-        // Reveal Stage 2 underneath Stage 1 BEFORE fading Stage 1 out (no glitch/flash!)
-        familyStage.classList.add("is-active");
-        familyStage.setAttribute("aria-hidden", "false");
-
-        let famDone = false;
-        const famDoneOnce = () => {
-          if (famDone) return;
-          famDone = true;
-          finishFamilyToStoryTitle();
-        };
-        const famTimer = setTimeout(famDoneOnce, 3200);
-        familyStage.addEventListener(
-          "click",
-          () => {
-            clearTimeout(famTimer);
-            famDoneOnce();
-          },
-          { once: true }
-        );
-      } else {
-        showStoryTitleStage();
-      }
-
-      requestAnimationFrame(() => {
-        splash.classList.add("is-leaving");
-        setTimeout(() => {
-          splash.classList.add("is-hidden");
-        }, 560);
-      });
-    }, 620);
+      document.body.style.overflow = "";
+      splash.classList.add("is-leaving");
+      setTimeout(() => {
+        splash.classList.add("is-hidden");
+      }, 560);
+    }, 450);
   };
 
   enterBtn?.addEventListener("click", sayHiAndEnter);

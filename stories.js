@@ -30,6 +30,106 @@ const STORY_CHARACTERS = {
 
 const BIBLE_STORIES = [
   {
+    id: "nuh-dan-bahtera",
+    episode: "Cerita #04",
+    publishDate: "2026-12-29",
+    dateLabel: "Cerita Hari Ini",
+    category: "Ketaatan & Janji Tuhan",
+    title: "Nuh & Bahtera",
+    subtitle: "Saat ketaatan Nuh membangun bahtera menyelamatkan keluarganya, dan pelangi menjadi tanda janji kasih Tuhan.",
+    bibleBook: "Kejadian 6–9",
+    dialogue: [
+      {
+        speaker: "ocean",
+        text: "Kai, coba tebak! Kalau hujan turun terus-terusan dan ada pelangi indah di langit, Kakak selalu ingat cerita siapa di Alkitab?"
+      },
+      {
+        speaker: "kai",
+        text: "Mmm… cerita kapal besar yang banyak hewannya itu ya, Kak? Bahtera Nuh!"
+      },
+      {
+        speaker: "ocean",
+        text: "Bener banget, Kai! Dulu, bumi penuh dengan orang-orang yang jahat dan nggak mau dengar suara Tuhan. Tapi ada satu orang yang selalu setia, jujur, dan taat kepada Tuhan. Namanya Nuh."
+      },
+      {
+        speaker: "kai",
+        text: "Terus Tuhan suruh Nuh bikin kapal raksasa ya, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Iya! Tuhan kasih tahu Nuh bakal ada air bah besar yang menutupi seluruh bumi. Tuhan suruh Nuh bikin bahtera—kapal kayu yang gede banget—padahal waktu itu langit masih cerah dan belum ada hujan sama sekali!"
+      },
+      {
+        speaker: "kai",
+        text: "Wah, pasti orang-orang lain ketawain Nuh ya, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Betul, Kai. Banyak orang ngejek Nuh karena bikin kapal di tempat kering. Tapi Nuh tetap taat dan sabar mengerjakannya bersama keluarganya. Setelah bahtera selesai, Tuhan bawa semua jenis hewan datang berpasang-pasangan—ada gajah, jerapah, singa, domba, sampai burung-burung—masuk ke dalam bahtera!",
+        illustration: {
+          src: "images/stories/nuh-bahtera-1.jpg",
+          alt: "Ilustrasi Nuh menyambut hewan-hewan yang berjalan berpasang-pasangan masuk ke dalam bahtera kayu besar",
+          caption: "Dengan taat, Nuh membangun bahtera besar dan menyambut hewan-hewan yang datang berpasang-pasangan."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Seru banget! Pasti rame kayak kebun binatang ya di dalam kapal!"
+      },
+      {
+        speaker: "ocean",
+        text: "Hehe, iya! Begitu Nuh, keluarganya, dan semua hewan sudah masuk, Tuhan sendiri yang menutup pintu bahtera. Nggak lama kemudian, hujan turun deras sekali selama 40 hari 40 malam sampai seluruh gunung tertutup air."
+      },
+      {
+        speaker: "kai",
+        text: "Aduh, kapalnya goyang-goyang nggak, Kak? Mereka aman kan?"
+      },
+      {
+        speaker: "ocean",
+        text: "Aman banget, Kai! Walaupun di luar air bah begitu luas, Tuhan menjaga bahtera Nuh tetap mengapung dengan selamat sampai hujan berhenti dan air perlahan mulai surut.",
+        illustration: {
+          src: "images/stories/nuh-bahtera-2.jpg",
+          alt: "Ilustrasi bahtera Nuh mengapung dengan tenang dan aman di atas air bah yang luas",
+          caption: "Tuhan menjaga Nuh, keluarganya, dan semua hewan tetap aman di dalam bahtera di tengah air bah."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Terus gimana Nuh tahu kalau tanahnya sudah kering, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Nuh melepas seekor burung merpati dari jendela bahtera. Pas dilepas lagi, merpati itu pulang membawa sehelai daun zaitun segar di paruhnya! Itu tandanya pohon-pohon sudah mulai tumbuh dan tanah sudah kering."
+      },
+      {
+        speaker: "kai",
+        text: "Yeay! Terus muncul pelanginya kapan, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Begitu Nuh, keluarganya, dan semua hewan keluar dari bahtera, Nuh langsung berdoa dan mengucap syukur kepada Tuhan. Lalu Tuhan memunculkan pelangi warna-warni yang indah di langit sebagai tanda janji-Nya bahwa Tuhan nggak akan pernah lagi memusnahkan bumi dengan air bah.",
+        illustration: {
+          src: "images/stories/nuh-bahtera-3.jpg",
+          alt: "Ilustrasi Nuh dan keluarganya bersyukur di luar bahtera dengan merpati membawa daun zaitun dan pelangi indah di langit",
+          caption: "Merpati membawa daun zaitun dan pelangi indah bersinar di langit sebagai tanda janji kasih Tuhan."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Wah, nanti kalau aku lihat pelangi, aku mau ingat kalau Tuhan selalu menepati janji-Nya ya, Kak!"
+      },
+      {
+        speaker: "ocean",
+        text: "Iya, Kai! Dan kita juga belajar taat sama Tuhan seperti Nuh, bahkan waktu orang lain nggak mengerti."
+      }
+    ],
+    conclusion:
+      "Dari cerita Nuh dan Bahtera, kita belajar bahwa ketaatan kepada Tuhan selalu membawa keselamatan dan berkat. Setiap kali kita melihat pelangi di langit, kita diingatkan bahwa Tuhan itu setia dan selalu menepati setiap janji-Nya.",
+    verse:
+      "\"Busur-Ku Kutaruh di awan, supaya itu menjadi tanda perjanjian antara Aku dan bumi.\"",
+    verseRef: "Kejadian 9:13"
+  },
+  {
     id: "daniel-di-gua-singa",
     episode: "Cerita #03",
     publishDate: "2026-12-28",

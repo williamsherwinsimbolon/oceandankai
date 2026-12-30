@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="story.css?v=14" />
+  <link rel="stylesheet" href="story.css?v=16" />
 </head>
 
 <body>
@@ -44,51 +44,6 @@
       <button type="button" class="welcome-enter-btn" id="welcomeEnterBtn">
         <span class="btn-wave" aria-hidden="true">👋</span> Hai!
       </button>
-    </div>
-  </div>
-
-  <!-- Stage 2: Cinematic Family Photo Showcase Intro -->
-  <div class="family-intro-stage" id="familyIntroStage" aria-hidden="true">
-    <div class="intro-content">
-      <p class="intro-kicker">Selamat Datang di Rumah Kami</p>
-      <div class="intro-photo-fan">
-        <div class="intro-photo-card p1">
-          <img src="images/char-daddy-face.png" alt="Karakter Daddy" />
-          <span>Daddy</span>
-        </div>
-        <div class="intro-photo-card p2">
-          <img src="images/char-mami-face.png" alt="Karakter Mommy" />
-          <span>Mommy</span>
-        </div>
-        <div class="intro-photo-card p3">
-          <img src="images/char-ocean-face.png?v=2" alt="Karakter Ocean" />
-          <span>Ocean</span>
-        </div>
-        <div class="intro-photo-card p4">
-          <img src="images/char-kai-face.png?v=2" alt="Karakter Kai" />
-          <span>Kai</span>
-        </div>
-      </div>
-      <h2 class="intro-title">Keluarga <span class="accent-word">Ocean dan Kai</span></h2>
-      <div class="intro-progress-track" aria-hidden="true">
-        <div class="intro-progress-bar"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Stage 3: Brief "Cerita Hari Ini" Title Card -->
-  <div class="story-intro-stage" id="storyIntroStage" aria-hidden="true">
-    <div class="story-intro-inner">
-      <div class="story-intro-avatars" aria-hidden="true">
-        <img src="images/char-ocean-face.png?v=2" alt="" />
-        <img src="images/char-kai-face.png?v=2" alt="" />
-      </div>
-      <p class="intro-kicker">Cerita Hari Ini</p>
-      <h2 class="story-intro-title" id="introStoryTitle">Daud &amp; Goliat</h2>
-      <p class="story-intro-meta" id="introStoryMeta">1 Samuel 17 &middot; Ocean &amp; Kai</p>
-      <div class="intro-progress-track" aria-hidden="true">
-        <div class="intro-progress-bar is-short"></div>
-      </div>
     </div>
   </div>
 
@@ -175,34 +130,105 @@
       </svg>
     </div>
 
-    <!-- 3. Daud & Goliat Mini Storybook -->
+    <!-- 3. Daud & Goliat Mini Storybook (Animated) -->
     <div class="bible-float float-david">
-      <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 240 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft Storybook Meadow Ground -->
+        <ellipse cx="120" cy="108" rx="102" ry="8" fill="#86efac" opacity="0.45" />
+
         <!-- Little Brave David (Left) -->
-        <g transform="translate(26, 46)">
-          <circle cx="18" cy="14" r="9" fill="#f1c5a2" />
-          <path d="M9 13 Q10 4 18 4 Q26 4 27 13 Z" fill="#5c3a21" />
-          <path d="M10 24 H26 L28 48 H8 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.4" />
-          <line x1="14" y1="48" x2="12" y2="58" stroke="#e4b28a" stroke-width="3.5" stroke-linecap="round" />
-          <line x1="22" y1="48" x2="25" y2="58" stroke="#e4b28a" stroke-width="3.5" stroke-linecap="round" />
-          <!-- Spinning Sling -->
-          <path d="M25 28 L38 14" stroke="#e4b28a" stroke-width="3.5" stroke-linecap="round" />
-          <ellipse cx="42" cy="10" rx="14" ry="5" stroke="#92400e" stroke-width="1.6" stroke-dasharray="4 3" />
+        <g transform="translate(22, 46)">
+          <!-- Flowing Shepherd Cape -->
+          <path d="M12 28 Q3 40 6 54 L18 50 Z" fill="#60a5fa" opacity="0.85" />
+          <!-- Legs -->
+          <line x1="15" y1="50" x2="12" y2="62" stroke="#e4b28a" stroke-width="3.6" stroke-linecap="round" />
+          <line x1="23" y1="50" x2="27" y2="62" stroke="#e4b28a" stroke-width="3.6" stroke-linecap="round" />
+          <!-- Sandals -->
+          <line x1="9" y1="62" x2="15" y2="62" stroke="#92400e" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="24" y1="62" x2="31" y2="62" stroke="#92400e" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Tunic & Sash -->
+          <path d="M10 26 H28 L31 52 H7 Z" fill="#fef08a" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M11 27 L27 49" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
+          <!-- Little Stone Pouch -->
+          <circle cx="11" cy="45" r="4" fill="#b45309" stroke="#78350f" stroke-width="1.2" />
+          <!-- Head, Hair & Determined Smile -->
+          <circle cx="19" cy="15" r="10" fill="#f5cca8" />
+          <path d="M9 14 Q9 4 19 4 Q29 4 29 14 Q24 10 19 10 Q14 10 9 14 Z" fill="#5c3a21" />
+          <circle cx="22.5" cy="14.5" r="1.2" fill="#1f2937" />
+          <circle cx="24" cy="17.2" r="1.6" fill="#fda4af" opacity="0.7" />
+          <path d="M19 19 Q21.5 21 24 19" stroke="#92400e" stroke-width="1.2" stroke-linecap="round" />
+
+          <!-- Raised Throwing Arm + Whirling Sling -->
+          <g class="david-arm">
+            <path d="M26 30 L38 14" stroke="#f5cca8" stroke-width="3.8" stroke-linecap="round" />
+            <g transform="translate(38, 14)">
+              <g class="david-sling">
+                <ellipse cx="0" cy="-2" rx="15" ry="5.5" stroke="#92400e" stroke-width="1.6" stroke-dasharray="5 3" opacity="0.8" />
+                <line x1="0" y1="0" x2="12" y2="-6" stroke="#78350f" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="13" cy="-6" r="3" fill="#64748b" />
+              </g>
+            </g>
+          </g>
         </g>
-        <!-- Flying Stone Arc -->
-        <path d="M74 52 Q116 20 156 32" stroke="#0071e3" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.55" />
-        <circle cx="122" cy="30" r="4" fill="#64748b" />
-        <!-- Mini Goliath (Right) -->
-        <g transform="translate(150, 14)">
-          <line x1="4" y1="88" x2="8" y2="8" stroke="#78350f" stroke-width="3.5" stroke-linecap="round" />
-          <polygon points="8,0 3,12 13,12" fill="#94a3b8" />
-          <circle cx="32" cy="24" r="11" fill="#dfa880" />
-          <path d="M20 22 Q20 9 32 9 Q44 9 44 22 Z" fill="#b45309" />
-          <path d="M18 35 H46 L44 68 H20 Z" fill="#c79557" stroke="#78350f" stroke-width="1.6" />
-          <rect x="20" y="68" width="9" height="20" rx="4" fill="#92400e" />
-          <rect x="35" y="68" width="9" height="20" rx="4" fill="#92400e" />
+
+        <!-- Dashed Trajectory Arc -->
+        <path class="david-arc" d="M68 54 Q118 12 164 36" stroke="#0071e3" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round" />
+
+        <!-- Animated Flying Stone -->
+        <g class="david-stone">
+          <circle cx="0" cy="0" r="4.2" fill="#475569" stroke="#cbd5e1" stroke-width="1.2" />
+          <circle cx="-6" cy="2" r="2" fill="#93c5fd" opacity="0.75" />
+          <circle cx="-11" cy="4" r="1.2" fill="#bfdbfe" opacity="0.55" />
         </g>
-        <text x="110" y="106" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="10" font-weight="600" fill="#6e6e73">Daud &amp; Goliat</text>
+
+        <!-- Mini Goliath (Right — wobbles when bonked!) -->
+        <g class="goliath-group">
+          <g transform="translate(154, 14)">
+            <!-- Giant Spear -->
+            <line x1="2" y1="94" x2="6" y2="6" stroke="#78350f" stroke-width="3.8" stroke-linecap="round" />
+            <polygon points="6,0 1,13 11,13" fill="#94a3b8" stroke="#64748b" stroke-width="1" />
+            <!-- Flowing Red Cape -->
+            <path d="M48 38 Q62 56 58 84 L44 76 Z" fill="#ef4444" opacity="0.82" />
+            <!-- Armor Boots & Legs -->
+            <rect x="21" y="72" width="10" height="22" rx="4.5" fill="#92400e" />
+            <rect x="37" y="72" width="10" height="22" rx="4.5" fill="#92400e" />
+            <!-- Bronze Armor Body -->
+            <path d="M17 38 H51 L48 74 H20 Z" fill="#d97706" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round" />
+            <line x1="19" y1="50" x2="49" y2="50" stroke="#fde68a" stroke-width="2" opacity="0.7" />
+            <line x1="20" y1="62" x2="48" y2="62" stroke="#fde68a" stroke-width="2" opacity="0.7" />
+            <!-- Round Bronze Shield -->
+            <ellipse cx="52" cy="56" rx="8" ry="14" fill="#fbbf24" stroke="#92400e" stroke-width="1.8" />
+            <circle cx="52" cy="56" r="3" fill="#b45309" />
+            <!-- Head, Helmet & Plume -->
+            <path d="M28 6 Q35 -2 44 6 Q38 8 34 10 Z" fill="#dc2626" />
+            <circle cx="34" cy="25" r="12" fill="#dfa880" />
+            <!-- Beard -->
+            <path d="M23 27 Q25 39 34 39 Q43 39 45 27 Q39 31 34 31 Q29 31 23 27 Z" fill="#451a03" />
+            <!-- Bronze Helmet -->
+            <path d="M21 23 Q21 9 34 9 Q47 9 47 23 Z" fill="#b45309" stroke="#78350f" stroke-width="1.5" />
+            <rect x="32.5" y="13" width="3" height="10" rx="1.5" fill="#fde68a" />
+            <!-- Surprised Eyes -->
+            <circle cx="29.5" cy="25" r="1.4" fill="#1f2937" />
+            <circle cx="38.5" cy="25" r="1.4" fill="#1f2937" />
+            <!-- Cute Dizzy Stars Above Helmet -->
+            <g transform="translate(34, 4)">
+              <g class="goliath-dizzy">
+                <polygon points="-12,0 -10.5,3 -7.5,4 -10.5,5 -12,8 -13.5,5 -16.5,4 -13.5,3" fill="#fbbf24" />
+                <polygon points="10,-3 11.2,0 14.2,1 11.2,2 10,5 8.8,2 5.8,1 8.8,0" fill="#f472b6" />
+                <circle cx="0" cy="-4" r="2" fill="#60a5fa" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- Impact Starburst at Forehead -->
+        <g transform="translate(174, 38)">
+          <g class="goliath-bonk">
+            <polygon points="0,-11 2.8,-3.2 11,-3.2 4.4,1.8 6.8,10 0,5 -6.8,10 -4.4,1.8 -11,-3.2 -2.8,-3.2" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" />
+          </g>
+        </g>
+
+        <text x="120" y="120" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6e6e73">Daud &amp; Goliat</text>
       </svg>
     </div>
 
@@ -342,8 +368,8 @@
 
   <audio id="storyBgm" src="audio/story-bgm.mp3?v=2" loop preload="metadata"></audio>
 
-  <script src="stories.js?v=14"></script>
-  <script src="story.js?v=13"></script>
+  <script src="stories.js?v=15"></script>
+  <script src="story.js?v=14"></script>
 </body>
 
 </html>
