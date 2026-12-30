@@ -1,3 +1,121 @@
+const LANG_STORAGE_KEY = "oceanSimbolon_lang_v1";
+
+const UI_TEXT = {
+  id: {
+    pageTitle: "Cerita Alkitab — Ocean & Kai | Keluarga Ocean dan Kai",
+    splashGreeting: "Hai! Selamat datang ✨",
+    promoBadge: "BARU",
+    promoTitle: "Sekarang Ada Versi Bahasa Inggris!",
+    promoSub: "Tekan tombol ID / EN di kanan atas",
+    promoShort: "Tersedia dalam Bahasa Indonesia & English",
+    btnSkip: "Lewati",
+    introKickerHome: "Selamat Datang di Rumah Kami",
+    introFamilyHTML: 'Keluarga <span class="accent-word">Ocean dan Kai</span>',
+    introKickerStory: "Cerita Hari Ini",
+    svgDavid: "Daud & Goliat",
+    svgMoses: "Musa",
+    brand: "Keluarga Ocean dan Kai",
+    navStory: "Cerita Alkitab",
+    navReflection: "Simpulan & Ayat",
+    btnMusic: "Musik",
+    btnAnim: "Animasi",
+    headerEyebrow: "Cerita Alkitab Harian · Ocean & Kai",
+    roleOcean: "Kakak",
+    roleKai: "Adik",
+    reflectionTitle: "Simpulan",
+    btnShareWa: "Bagikan ke WhatsApp",
+    btnCopy: "Salin Renungan",
+    footerVerse: "Yosua 24:15",
+    tabToday: "Hari Ini",
+    tabPrevious: "Cerita Sebelumnya",
+    tabScheduled: "Terjadwal",
+    previewTag: "Preview Terjadwal",
+    shareHeading: "Cerita Alkitab Ocean & Kai",
+    shareReadMore: "Baca cerita lengkapnya di:",
+    copyConclusionLabel: "Simpulan:",
+    toastCopied: "Renungan berhasil disalin",
+    toastCopyFail: "Gagal menyalin otomatis",
+    toastMusicOn: "Musik dinyalakan",
+    toastMusicOff: "Musik dimatikan",
+    toastLangSwitched: "Bahasa diganti ke Indonesia",
+    langToggleTitle: "Ganti ke Bahasa Inggris (Switch to English)",
+    musicToggleTitle: "Nyalakan / Matikan Musik Latar",
+    animToggleTitle: "Matikan / Nyalakan Animasi Latar"
+  },
+  en: {
+    pageTitle: "Bible Stories — Ocean & Kai | Ocean & Kai's Family",
+    splashGreeting: "Hi! Welcome ✨",
+    promoBadge: "NEW",
+    promoTitle: "Now Available in English!",
+    promoSub: "Tap the ID / EN button at the top right",
+    promoShort: "Available in Indonesian & English",
+    btnSkip: "Skip",
+    introKickerHome: "Welcome to Our Home",
+    introFamilyHTML: '<span class="accent-word">Ocean &amp; Kai\'s</span> Family',
+    introKickerStory: "Today's Story",
+    svgDavid: "David & Goliath",
+    svgMoses: "Moses",
+    brand: "Ocean & Kai's Family",
+    navStory: "Bible Stories",
+    navReflection: "Takeaway & Verse",
+    btnMusic: "Music",
+    btnAnim: "Animation",
+    headerEyebrow: "Daily Bible Stories · Ocean & Kai",
+    roleOcean: "Big Sister",
+    roleKai: "Little Brother",
+    reflectionTitle: "Takeaway",
+    btnShareWa: "Share to WhatsApp",
+    btnCopy: "Copy Devotional",
+    footerVerse: "Joshua 24:15",
+    tabToday: "Today",
+    tabPrevious: "Previous Story",
+    tabScheduled: "Scheduled",
+    previewTag: "Scheduled Preview",
+    shareHeading: "Ocean & Kai Bible Stories",
+    shareReadMore: "Read the full story at:",
+    copyConclusionLabel: "Takeaway:",
+    toastCopied: "Devotional copied to clipboard",
+    toastCopyFail: "Could not copy automatically",
+    toastMusicOn: "Music turned on",
+    toastMusicOff: "Music turned off",
+    toastLangSwitched: "Switched language to English",
+    langToggleTitle: "Switch to Indonesian (Ganti ke Bahasa Indonesia)",
+    musicToggleTitle: "Turn Background Music On / Off",
+    animToggleTitle: "Turn Background Animation On / Off"
+  }
+};
+
+let currentLang = "id";
+try {
+  const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+  if (savedLang === "en" || savedLang === "id") currentLang = savedLang;
+} catch {
+  currentLang = "id";
+}
+
+function getLangText(key) {
+  return (UI_TEXT[currentLang] && UI_TEXT[currentLang][key]) || UI_TEXT.id[key] || "";
+}
+
+function getLocalizedStory(story, lang = currentLang) {
+  if (!story) return null;
+  if (lang === "en" && story.en) {
+    return {
+      ...story,
+      episode: story.en.episode || story.episode,
+      category: story.en.category || story.category,
+      title: story.en.title || story.title,
+      subtitle: story.en.subtitle || story.subtitle,
+      bibleBook: story.en.bibleBook || story.bibleBook,
+      dialogue: story.en.dialogue || story.dialogue,
+      conclusion: story.en.conclusion || story.conclusion,
+      verse: story.en.verse || story.verse,
+      verseRef: story.en.verseRef || story.verseRef
+    };
+  }
+  return story;
+}
+
 function getTodayWIB() {
   try {
     return new Intl.DateTimeFormat("en-CA", {
@@ -13,12 +131,16 @@ function getTodayWIB() {
   }
 }
 
-function formatDateID(dateStr) {
+function formatDateByLang(dateStr, lang = currentLang) {
   if (!dateStr) return "";
   const [y, m, d] = dateStr.split("-").map(Number);
   if (!y || !m || !d) return dateStr;
-  const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-  return `${d} ${months[m - 1]} ${y}`;
+  if (lang === "en") {
+    const monthsEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return `${monthsEn[m - 1]} ${d}, ${y}`;
+  }
+  const monthsId = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  return `${d} ${monthsId[m - 1]} ${y}`;
 }
 
 function getActiveStories() {
@@ -36,7 +158,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const activeStories = getActiveStories();
 
-  initWelcomeSplash();
+  const langToggleBtn = document.getElementById("langToggle");
+  const langLabelEl = document.getElementById("langLabel");
+  const introFamilyTitleEl = document.getElementById("introFamilyTitle");
+  const introStoryTitleEl = document.getElementById("introStoryTitle");
+  const introStoryMetaEl = document.getElementById("introStoryMeta");
+  const musicToggleBtn = document.getElementById("musicToggle");
+  const animToggleBtn = document.getElementById("xmasToggle");
+
+  const applyLanguageUI = () => {
+    const isEn = currentLang === "en";
+    document.documentElement.lang = currentLang;
+    document.title = getLangText("pageTitle");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = getLangText(key);
+      if (val) el.textContent = val;
+    });
+
+    if (introFamilyTitleEl) {
+      introFamilyTitleEl.innerHTML = getLangText("introFamilyHTML");
+    }
+
+    if (langLabelEl) langLabelEl.textContent = isEn ? "EN" : "ID";
+    if (langToggleBtn) {
+      langToggleBtn.setAttribute("aria-pressed", String(isEn));
+      langToggleBtn.classList.toggle("is-en", isEn);
+      langToggleBtn.title = getLangText("langToggleTitle");
+    }
+    if (musicToggleBtn) musicToggleBtn.title = getLangText("musicToggleTitle");
+    if (animToggleBtn) animToggleBtn.title = getLangText("animToggleTitle");
+
+    if (activeStories[0]) {
+      const firstStory = getLocalizedStory(activeStories[0], currentLang);
+      if (introStoryTitleEl) introStoryTitleEl.textContent = firstStory.title;
+      if (introStoryMetaEl) introStoryMetaEl.textContent = `${firstStory.bibleBook} · Ocean & Kai`;
+    }
+  };
+
+  applyLanguageUI();
+  initThreeStageWelcome(activeStories[0]);
   initStorySnowfall();
   initStoryMusic();
 
@@ -88,12 +250,13 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     tabsEl.innerHTML = activeStories.map(
-      (story, idx) => {
+      (rawStory, idx) => {
+        const story = getLocalizedStory(rawStory, currentLang);
         const prefix = story.isScheduled
-          ? `Terjadwal (${formatDateID(story.publishDate)})`
+          ? `${getLangText("tabScheduled")} (${formatDateByLang(story.publishDate, currentLang)})`
           : idx === 0
-            ? "Hari Ini"
-            : "Cerita Sebelumnya";
+            ? getLangText("tabToday")
+            : getLangText("tabPrevious");
         return `
       <button
         type="button"
@@ -111,11 +274,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderStory = (idx) => {
     currentStoryIndex = idx;
-    const story = activeStories[currentStoryIndex];
+    const story = getLocalizedStory(activeStories[currentStoryIndex], currentLang);
     if (!story) return;
 
-    const dateText = story.publishDate ? ` · ${formatDateID(story.publishDate)}` : "";
-    const statusText = story.isScheduled ? " · [Preview Terjadwal]" : "";
+    const dateText = story.publishDate ? ` · ${formatDateByLang(story.publishDate, currentLang)}` : "";
+    const statusText = story.isScheduled ? ` · [${getLangText("previewTag")}]` : "";
 
     if (titleEl) titleEl.textContent = story.title;
     if (subtitleEl) subtitleEl.textContent = story.subtitle;
@@ -156,10 +319,10 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTabs();
 
     const shareMessage =
-      `Cerita Alkitab Ocean & Kai: ${story.title}\n\n` +
+      `${getLangText("shareHeading")}: ${story.title}\n\n` +
       `${story.conclusion}\n\n` +
       `${story.verse} — ${story.verseRef}\n\n` +
-      `Baca cerita lengkapnya di: ${window.location.href}`;
+      `${getLangText("shareReadMore")} ${window.location.href}`;
 
     if (shareWaBtn) {
       shareWaBtn.href = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
@@ -173,94 +336,173 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   copyBtn?.addEventListener("click", async () => {
-    const story = activeStories[currentStoryIndex];
-    const text = `Cerita Alkitab Ocean & Kai — ${story.title}\n\nSimpulan:\n${story.conclusion}\n\n${story.verse} — ${story.verseRef}`;
+    const story = getLocalizedStory(activeStories[currentStoryIndex], currentLang);
+    const text = `${getLangText("shareHeading")} — ${story.title}\n\n${getLangText("copyConclusionLabel")}\n${story.conclusion}\n\n${story.verse} — ${story.verseRef}`;
     try {
       await navigator.clipboard.writeText(text);
-      showToast("Renungan berhasil disalin");
+      showToast(getLangText("toastCopied"));
     } catch {
-      showToast("Gagal menyalin otomatis");
+      showToast(getLangText("toastCopyFail"));
     }
+  });
+
+  langToggleBtn?.addEventListener("click", () => {
+    currentLang = currentLang === "id" ? "en" : "id";
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+    } catch {
+      // ignore storage errors
+    }
+    applyLanguageUI();
+    renderStory(currentStoryIndex);
+    showToast(getLangText("toastLangSwitched"));
   });
 
   renderStory(0);
 });
 
-function initWelcomeSplash() {
+function initThreeStageWelcome(todayStory) {
   const splash = document.getElementById("welcomeSplash");
-  const stickerBtn = document.getElementById("welcomeStickerBtn");
-  const enterBtn = document.getElementById("welcomeEnterBtn");
-  const bubble = document.getElementById("stickerBubble");
-  const bubbleText = document.getElementById("stickerBubbleText");
+  const familyStage = document.getElementById("familyIntroStage");
+  const storyStage = document.getElementById("storyIntroStage");
+  const introStoryTitle = document.getElementById("introStoryTitle");
+  const introStoryMeta = document.getElementById("introStoryMeta");
 
   if (!splash) return;
 
-  const STORAGE_KEY = "oceanSimbolon_welcomed_v5";
-  let alreadyWelcomed = false;
-  try {
-    alreadyWelcomed = localStorage.getItem(STORAGE_KEY) === "1";
-  } catch {
-    alreadyWelcomed = false;
+  if (todayStory) {
+    const localized = getLocalizedStory(todayStory, currentLang);
+    if (introStoryTitle) introStoryTitle.textContent = localized.title;
+    if (introStoryMeta) introStoryMeta.textContent = `${localized.bibleBook} · Ocean & Kai`;
   }
 
-  if (alreadyWelcomed) {
+  const STORAGE_KEY = "oceanSimbolon_intro_v2";
+  let alreadyShown = false;
+  try {
+    alreadyShown = sessionStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    alreadyShown = false;
+  }
+
+  if (alreadyShown) {
     splash.classList.add("is-hidden");
     return;
   }
 
+  try {
+    sessionStorage.setItem(STORAGE_KEY, "1");
+  } catch {
+    // ignore storage errors in restricted browsing modes
+  }
+
   document.body.style.overflow = "hidden";
-  let entering = false;
-  let playIdx = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const playAnims = ["anim-jelly", "anim-spin", "anim-wiggle"];
-  const playMessages = [
-    "Hehe, geli! Klik tombol Hai! di bawah ya 👇",
-    "Ocean & Kai mau cerita nih 🥰 Klik Hai!",
-    "Yuk dengar cerita hari ini! Klik 👋 Hai!"
-  ];
-
-  const playStickerAnim = () => {
-    if (entering || !stickerBtn) return;
-    const anim = playAnims[playIdx % playAnims.length];
-    const msg = playMessages[playIdx % playMessages.length];
-    playIdx += 1;
-
-    stickerBtn.classList.remove(...playAnims);
-    void stickerBtn.offsetWidth;
-    stickerBtn.classList.add(anim);
-    if (bubbleText) bubbleText.textContent = msg;
+  const finishToStoryPage = () => {
+    if (!storyStage) {
+      document.body.style.overflow = "";
+      return;
+    }
+    storyStage.classList.add("is-leaving");
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      storyStage.classList.remove("is-active", "is-leaving");
+      storyStage.setAttribute("aria-hidden", "true");
+    }, 580);
   };
 
-  const sayHiAndEnter = (e) => {
-    e.stopPropagation();
-    if (entering) return;
-    entering = true;
+  const showStoryTitleStage = () => {
+    if (!storyStage) {
+      document.body.style.overflow = "";
+      return;
+    }
+    storyStage.classList.add("is-active");
+    storyStage.setAttribute("aria-hidden", "false");
 
-    stickerBtn?.classList.remove(...playAnims);
-    stickerBtn?.classList.add("popped");
-    bubble?.classList.add("said-hi");
-    if (bubbleText) bubbleText.textContent = "Hai! Selamat Datang! ✨";
+    let done = false;
+    const doneOnce = () => {
+      if (done) return;
+      done = true;
+      finishToStoryPage();
+    };
+    const timer = setTimeout(doneOnce, reducedMotion ? 1200 : 2500);
+    storyStage.addEventListener(
+      "click",
+      () => {
+        clearTimeout(timer);
+        doneOnce();
+      },
+      { once: true }
+    );
+  };
 
-    try {
-      localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // ignore storage errors in restricted browsing modes
+  const finishFamilyToStoryTitle = () => {
+    if (!familyStage) {
+      showStoryTitleStage();
+      return;
+    }
+    showStoryTitleStage();
+    requestAnimationFrame(() => {
+      familyStage.classList.add("is-leaving");
+      setTimeout(() => {
+        familyStage.classList.remove("is-active", "is-leaving");
+        familyStage.setAttribute("aria-hidden", "true");
+      }, 560);
+    });
+  };
+
+  let stage1Done = false;
+  let secondsLeft = 10;
+  const skipBtn = document.getElementById("welcomeSkipBtn");
+  const countdownEl = document.getElementById("welcomeSkipCountdown");
+  if (countdownEl) countdownEl.textContent = `(${secondsLeft})`;
+
+  const finishStage1ToFamily = () => {
+    if (stage1Done) return;
+    stage1Done = true;
+    clearTimeout(stage1Timer);
+    clearInterval(countdownTimer);
+
+    if (familyStage) {
+      familyStage.classList.add("is-active");
+      familyStage.setAttribute("aria-hidden", "false");
+
+      let famDone = false;
+      const famDoneOnce = () => {
+        if (famDone) return;
+        famDone = true;
+        finishFamilyToStoryTitle();
+      };
+      const famTimer = setTimeout(famDoneOnce, reducedMotion ? 1500 : 3200);
+      familyStage.addEventListener(
+        "click",
+        () => {
+          clearTimeout(famTimer);
+          famDoneOnce();
+        },
+        { once: true }
+      );
+    } else {
+      showStoryTitleStage();
     }
 
-    setTimeout(() => {
-      document.body.style.overflow = "";
+    requestAnimationFrame(() => {
       splash.classList.add("is-leaving");
       setTimeout(() => {
         splash.classList.add("is-hidden");
       }, 560);
-    }, 450);
+    });
   };
 
-  enterBtn?.addEventListener("click", sayHiAndEnter);
-  splash.addEventListener("click", (e) => {
-    if (e.target.closest("#welcomeEnterBtn")) return;
-    playStickerAnim();
-  });
+  const countdownTimer = setInterval(() => {
+    secondsLeft -= 1;
+    if (countdownEl && secondsLeft > 0) {
+      countdownEl.textContent = `(${secondsLeft})`;
+    }
+  }, 1000);
+
+  const stage1Timer = setTimeout(finishStage1ToFamily, 10000);
+  skipBtn?.addEventListener("click", finishStage1ToFamily, { once: true });
 }
 
 function initStorySnowfall() {
@@ -463,12 +705,12 @@ function initStoryMusic() {
       userTurnedOff = true;
       localStorage.setItem(PREF_KEY, "1");
       stopMusic();
-      showMusicToast("Musik dimatikan");
+      showMusicToast(getLangText("toastMusicOff"));
     } else {
       userTurnedOff = false;
       localStorage.removeItem(PREF_KEY);
       const ok = await startMusic();
-      if (ok) showMusicToast("Musik dinyalakan");
+      if (ok) showMusicToast(getLangText("toastMusicOn"));
     }
   });
 
@@ -477,9 +719,6 @@ function initStoryMusic() {
     if (userTurnedOff || isPlaying) return;
     await startMusic();
   };
-
-  const enterBtn = document.getElementById("welcomeEnterBtn");
-  enterBtn?.addEventListener("click", tryAutoStart);
 
   const onFirstGesture = async (e) => {
     if (e.target.closest("#musicToggle")) return;

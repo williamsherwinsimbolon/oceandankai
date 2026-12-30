@@ -1,28 +1,32 @@
-// Cerita Alkitab Harian — Ocean & Kai
+// Cerita Alkitab Harian — Ocean & Kai (Bilingual: Indonesia & English)
 // Semua cerita di daftar ini langsung tampil (diurutkan berdasarkan `publishDate` terbaru di atas).
 
 const STORY_CHARACTERS = {
   daddy: {
     name: "Daddy",
     role: "Ayah • Sherwin",
+    roleEn: "Dad • Sherwin",
     avatar: "images/char-daddy-face.png",
     color: "amber"
   },
   mommy: {
     name: "Mommy",
     role: "Ibu • Ester",
+    roleEn: "Mom • Ester",
     avatar: "images/char-mami-face.png",
     color: "green"
   },
   ocean: {
     name: "Ocean",
     role: "Kakak • Pencerita",
+    roleEn: "Big Sister • Storyteller",
     avatar: "images/char-ocean-face.png?v=2",
     color: "pink"
   },
   kai: {
     name: "Kai",
     role: "Adik • Penanya",
+    roleEn: "Little Brother • Listener",
     avatar: "images/char-kai-face.png?v=2",
     color: "blue"
   }
@@ -127,7 +131,104 @@ const BIBLE_STORIES = [
       "Dari cerita Nuh dan Bahtera, kita belajar bahwa ketaatan kepada Tuhan selalu membawa keselamatan dan berkat. Setiap kali kita melihat pelangi di langit, kita diingatkan bahwa Tuhan itu setia dan selalu menepati setiap janji-Nya.",
     verse:
       "\"Busur-Ku Kutaruh di awan, supaya itu menjadi tanda perjanjian antara Aku dan bumi.\"",
-    verseRef: "Kejadian 9:13"
+    verseRef: "Kejadian 9:13",
+    en: {
+      episode: "Story #04",
+      category: "Obedience & God's Promise",
+      title: "Noah & the Ark",
+      subtitle: "When Noah's obedience in building the ark saved his family, and the rainbow became the sign of God's loving promise.",
+      bibleBook: "Genesis 6–9",
+      dialogue: [
+        {
+          speaker: "ocean",
+          text: "Kai, guess what! Whenever it keeps raining and a pretty rainbow shows up in the sky, whose Bible story do I always think of?"
+        },
+        {
+          speaker: "kai",
+          text: "Hmm… the story about the giant boat full of animals? Noah's Ark!"
+        },
+        {
+          speaker: "ocean",
+          text: "Spot on, Kai! Long ago, the earth was full of people who did wrong and wouldn't listen to God. But there was one man who was always faithful, honest, and obedient to God. His name was Noah."
+        },
+        {
+          speaker: "kai",
+          text: "And then God told Noah to build a gigantic boat, right?"
+        },
+        {
+          speaker: "ocean",
+          text: "Yes! God told Noah a great flood was coming to cover the whole earth. God asked Noah to build an ark—a huge wooden ship—even though the sky was still clear and it hadn't rained at all!"
+        },
+        {
+          speaker: "kai",
+          text: "Whoa, the other people must have laughed at Noah!"
+        },
+        {
+          speaker: "ocean",
+          text: "They did, Kai. Many people teased Noah for building a ship on dry land. Still, Noah stayed obedient and patiently worked on it with his family. Once the ark was finished, God brought every kind of animal two by two—elephants, giraffes, lions, sheep, and even birds—right into the ark!",
+          illustration: {
+            src: "images/stories/nuh-bahtera-1.jpg",
+            alt: "Illustration of Noah welcoming animals walking two by two into the big wooden ark",
+            caption: "Obediently, Noah built the great ark and welcomed the animals arriving two by two."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "So cool! It must have been lively like a zoo inside the boat!"
+        },
+        {
+          speaker: "ocean",
+          text: "Hehe, yes! As soon as Noah, his family, and all the animals were inside, God Himself shut the door of the ark. Soon after, heavy rain poured down for 40 days and 40 nights until even the highest mountains were covered with water."
+        },
+        {
+          speaker: "kai",
+          text: "Whoa, did the boat rock a lot? Were they safe?"
+        },
+        {
+          speaker: "ocean",
+          text: "Super safe, Kai! Even though the floodwaters outside were huge, God kept Noah's ark floating safely until the rain stopped and the water slowly went down.",
+          illustration: {
+            src: "images/stories/nuh-bahtera-2.jpg",
+            alt: "Illustration of Noah's ark floating calmly and safely across the vast floodwaters",
+            caption: "God kept Noah, his family, and all the animals safe inside the ark amidst the flood."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Then how did Noah know when the ground was dry?"
+        },
+        {
+          speaker: "ocean",
+          text: "Noah sent out a dove from the ark's window. When he sent it out again, the dove came back carrying a fresh olive leaf in its beak! That was the sign that trees were growing again and the land was dry."
+        },
+        {
+          speaker: "kai",
+          text: "Yay! And when did the rainbow appear?"
+        },
+        {
+          speaker: "ocean",
+          text: "As soon as Noah, his family, and all the animals stepped out of the ark, Noah prayed and thanked God. Then God placed a beautiful colorful rainbow in the sky as a sign of His promise never to destroy the earth with a flood again.",
+          illustration: {
+            src: "images/stories/nuh-bahtera-3.jpg",
+            alt: "Illustration of Noah and his family giving thanks outside the ark with a dove carrying an olive leaf and a rainbow in the sky",
+            caption: "A dove carrying an olive leaf and a bright rainbow shining in the sky as the sign of God's promise."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Wow, next time I see a rainbow, I'll remember that God always keeps His promises!"
+        },
+        {
+          speaker: "ocean",
+          text: "Yes, Kai! And we also learn to obey God just like Noah, even when others don't understand."
+        }
+      ],
+      conclusion:
+        "From the story of Noah and the Ark, we learn that obeying God always brings safety and blessing. Every time we see a rainbow in the sky, we are reminded that God is faithful and always keeps every promise He makes.",
+      verse:
+        "\"I have set my rainbow in the clouds, and it will be the sign of the covenant between me and the earth.\"",
+      verseRef: "Genesis 9:13"
+    }
   },
   {
     id: "daniel-di-gua-singa",
@@ -227,7 +328,104 @@ const BIBLE_STORIES = [
       "Dari cerita Daniel di gua singa, kita belajar untuk tetap setia berdoa dan percaya kepada Tuhan dalam keadaan apa pun. Saat kita mengandalkan Tuhan dengan sepenuh hati, Tuhan sanggup menjaga dan menolong kita bahkan di situasi yang paling menakutkan sekalipun.",
     verse:
       "\"Allahku telah mengutus malaikat-Nya untuk mengatupkan mulut singa-singa itu, sehingga mereka tidak mengapa-apakan aku, karena ternyata aku tak bersalah di hadapan-Nya.\"",
-    verseRef: "Daniel 6:23"
+    verseRef: "Daniel 6:23",
+    en: {
+      episode: "Story #03",
+      category: "Faithfulness & Prayer",
+      title: "Daniel in the Lions' Den",
+      subtitle: "When faithful prayer kept Daniel calm and protected by God right inside the lions' den.",
+      bibleBook: "Daniel 6:1–28",
+      dialogue: [
+        {
+          speaker: "ocean",
+          text: "Kai, today I have an exciting story! It's about someone who kept praying faithfully even when it wasn't allowed. His name is Daniel!"
+        },
+        {
+          speaker: "kai",
+          text: "Whoa, why wasn't he allowed to pray?"
+        },
+        {
+          speaker: "ocean",
+          text: "Here's what happened, Kai. Daniel was honest, wise, and greatly loved by King Darius. Because of that, some palace officials became jealous of Daniel."
+        },
+        {
+          speaker: "kai",
+          text: "Oh no, jealousy again like yesterday's story?"
+        },
+        {
+          speaker: "ocean",
+          text: "Right! They tried to find something wrong with Daniel, but they couldn't because he was always honest. So they set a trap: they convinced the king to make a new law that for 30 days, no one could pray to anyone except the king!"
+        },
+        {
+          speaker: "kai",
+          text: "Huh? What would happen if someone still prayed to God?"
+        },
+        {
+          speaker: "ocean",
+          text: "The punishment was super scary, Kai—being thrown into a lions' den! Still, Daniel wasn't afraid. Just like always, he went home to his room, opened his window, and prayed and thanked God three times a day.",
+          illustration: {
+            src: "images/stories/daniel-singa-1.jpg",
+            alt: "Illustration of Daniel kneeling calmly in prayer near his bedroom window",
+            caption: "Daniel stayed faithful, praying and giving thanks to God three times a day by his window."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Whoa, Daniel was so brave! Did the jealous men see him?"
+        },
+        {
+          speaker: "ocean",
+          text: "Yes, they ran straight to tell the king. King Darius was really sad and didn't want to punish Daniel, but the royal law couldn't be undone. In the end, Daniel was placed into the dark lions' den."
+        },
+        {
+          speaker: "kai",
+          text: "Oh no, lions are so fierce! Did Daniel get hurt?"
+        },
+        {
+          speaker: "ocean",
+          text: "Now here's the miracle! All night long, the king couldn't sleep because he was so worried. Early in the morning, he hurried to the den and called out, \"Daniel, has your God been able to rescue you?\" And Daniel calmly answered that he was completely fine!"
+        },
+        {
+          speaker: "kai",
+          text: "How?! Were all the lions asleep?"
+        },
+        {
+          speaker: "ocean",
+          text: "God sent His angel to shut the mouths of all those lions, Kai! So the fierce lions just sat quietly and didn't hurt Daniel at all.",
+          illustration: {
+            src: "images/stories/daniel-singa-2.jpg",
+            alt: "Illustration of Daniel in the lions' den protected by God's angel while the lions sit peacefully",
+            caption: "God sent His angel to watch over Daniel so that all the lions sat calmly inside the den."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Woooow, God is amazing! Then did they let Daniel out?"
+        },
+        {
+          speaker: "ocean",
+          text: "Yes! King Darius was overjoyed to see Daniel come out without a single scratch. From that day on, the king praised Daniel's God and told everyone to honor the living God.",
+          illustration: {
+            src: "images/stories/daniel-singa-3.jpg",
+            alt: "Illustration of King Darius welcoming Daniel safely out of the lions' den in the morning",
+            caption: "King Darius rejoiced to welcome Daniel safely out of the lions' den without a single scratch."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "I want to pray faithfully like Daniel too, so God always watches over me!"
+        },
+        {
+          speaker: "ocean",
+          text: "Amen! Let's never get lazy about praying, whether we're happy or feeling scared, Kai."
+        }
+      ],
+      conclusion:
+        "From the story of Daniel in the lions' den, we learn to stay faithful in prayer and trust God in every situation. When we rely on God with all our heart, He is able to protect and help us even in the scariest moments.",
+      verse:
+        "\"My God sent his angel, and he shut the mouths of the lions. They have not hurt me, because I was found innocent in his sight.\"",
+      verseRef: "Daniel 6:22"
+    }
   },
   {
     id: "kain-dan-habel",
@@ -319,7 +517,96 @@ const BIBLE_STORIES = [
       "Dari cerita Kain dan Habel, kita belajar untuk selalu memberikan yang terbaik kepada Tuhan dengan hati yang tulus, serta menjaga hati kita dari rasa iri dan marah agar kasih kepada saudara dan sesama tetap terjaga.",
     verse:
       "\"Apakah mukamu tidak akan berseri, jika engkau berbuat baik? Tetapi jika engkau tidak berbuat baik, dosa sudah mengintip di depan pintu; ia sangat menggoda engkau, tetapi engkau harus berkuasa atasnya.\"",
-    verseRef: "Kejadian 4:7"
+    verseRef: "Kejadian 4:7",
+    en: {
+      episode: "Story #02",
+      category: "Love & Sincerity",
+      title: "Cain & Abel",
+      subtitle: "When jealousy made an older brother forget to love his own little brother.",
+      bibleBook: "Genesis 4:1–16",
+      dialogue: [
+        {
+          speaker: "ocean",
+          text: "Kai, guess what? Today I want to tell you about the very first two siblings in the Bible. Their names are Cain and Abel!"
+        },
+        {
+          speaker: "kai",
+          text: "Ooh, like us? An older sibling and a younger one?"
+        },
+        {
+          speaker: "ocean",
+          text: "Yes, just like us! Cain was the older brother, and he worked the fields. Abel was the younger brother, and he was a shepherd who cared for sheep.",
+          illustration: {
+            src: "images/stories/kain-habel-1.jpg",
+            alt: "Illustration of Cain tending crops and Abel shepherding sheep",
+            caption: "Cain tended the garden and his crops, while Abel cared for his flock of sheep."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Did they get along well?"
+        },
+        {
+          speaker: "ocean",
+          text: "At first they did. One day, both of them brought offerings to God. Abel gave his very best with a sincere heart, while Cain only gave whatever was left over."
+        },
+        {
+          speaker: "kai",
+          text: "Whose offering made God happier?"
+        },
+        {
+          speaker: "ocean",
+          text: "God was so pleased with Abel's sincere heart! But instead of being glad, Cain became upset and deeply jealous of his little brother.",
+          illustration: {
+            src: "images/stories/kain-habel-2.jpg",
+            alt: "Illustration of Abel's offering accepted by God while Cain looks jealous",
+            caption: "Abel offered his best with a sincere heart, while Cain began to fill with jealousy."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Aw, why didn't he just be happy for Abel?"
+        },
+        {
+          speaker: "ocean",
+          text: "That's the lesson, Kai. God even gently warned Cain not to let anger take over his heart. Sadly, Cain refused to listen."
+        },
+        {
+          speaker: "kai",
+          text: "Then what did Cain do?"
+        },
+        {
+          speaker: "ocean",
+          text: "When they were out in the field, Cain couldn't control his anger. He ended up hurting his little brother so badly that Abel was gone forever.",
+          illustration: {
+            src: "images/stories/kain-habel-3.jpg",
+            alt: "Illustration of Cain sitting sadly in the field beside Abel's shepherd staff",
+            caption: "Deep sorrow comes when jealousy and anger are allowed to rule our hearts."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Oh… poor Abel."
+        },
+        {
+          speaker: "ocean",
+          text: "Yes, Kai. God was very sad to see what happened. From this story we learn: always give your best with a sincere heart, and never let jealousy make us forget to love our siblings."
+        },
+        {
+          speaker: "kai",
+          text: "I don't ever want to be jealous. I love you, Kak Ocean!"
+        },
+        {
+          speaker: "ocean",
+          text: "I love you too, Kai! Let's always look out for each other."
+        }
+      ],
+      conclusion:
+        "From the story of Cain and Abel, we learn to always give our very best to God with a sincere heart, and to guard our hearts from jealousy and anger so our love for family and others stays strong.",
+      verse:
+        "\"If you do what is right, will you not be accepted? But if you do not do what is right, sin is crouching at your door; it desires to have you, but you must rule over it.\"",
+      verseRef: "Genesis 4:7"
+    }
   },
   {
     id: "daud-dan-goliat",
@@ -393,6 +680,77 @@ const BIBLE_STORIES = [
       "Dari cerita Daud dan Goliat, kita belajar bahwa menghadapi masalah besar tidak harus menunggu jadi besar atau hebat dulu. Seperti Daud, saat kita percaya dan mengandalkan Tuhan, hal sederhana yang kita punya pun bisa dipakai Tuhan untuk menghasilkan kemenangan.",
     verse:
       "\"Tuhan tidak menyelamatkan dengan pedang dan tombak; sebab di tangan Tuhanlah pertempuran.\"",
-    verseRef: "1 Samuel 17:47"
+    verseRef: "1 Samuel 17:47",
+    en: {
+      episode: "Story #01",
+      category: "Courage & Faith",
+      title: "David & Goliath",
+      subtitle: "When a young shepherd stepped forward to face a giant with faith in God.",
+      bibleBook: "1 Samuel 17",
+      dialogue: [
+        {
+          speaker: "ocean",
+          text: "Kai, guess what? Today I want to tell you about a super brave young boy. His name is David!"
+        },
+        {
+          speaker: "kai",
+          text: "David? Was he as strong as a superhero?"
+        },
+        {
+          speaker: "ocean",
+          text: "He didn't wear huge armor, Kai. He was just a shepherd boy. He was small, and his job was watching over sheep while singing and playing his harp."
+        },
+        {
+          speaker: "kai",
+          text: "Then who did he face that made him so brave?"
+        },
+        {
+          speaker: "ocean",
+          text: "He faced a giant named Goliath! He was super tall, had a booming voice, and wore heavy armor with a giant spear. Even all the trained soldiers were too scared to step forward."
+        },
+        {
+          speaker: "kai",
+          text: "Whoa, so huge! If David was still small, did he bring a big sword too?"
+        },
+        {
+          speaker: "ocean",
+          text: "Not at all! When David tried on the king's armor, it was way too big and heavy. So David only took his shepherd's staff, a sling, and five smooth stones from the stream."
+        },
+        {
+          speaker: "kai",
+          text: "Huh? Just little stones? Wasn't David scared of losing?"
+        },
+        {
+          speaker: "ocean",
+          text: "Because David didn't go alone, Kai. David told Goliath, \"You come against me with sword and spear, but I come against you in the name of the Lord Almighty!\" David trusted that the same God who helped him protect his sheep from lions and bears would help him against Goliath too."
+        },
+        {
+          speaker: "kai",
+          text: "And then… and then… what happened?!"
+        },
+        {
+          speaker: "ocean",
+          text: "David ran forward, spun his sling, whoosh! That little stone flew straight and hit Goliath right on the forehead. Goliath crashed to the ground, even though he was a giant!",
+          illustration: {
+            src: "images/stories/daud-goliat.jpg",
+            alt: "Illustration of David slinging a stone toward Goliath",
+            caption: "David slinging a stone as he faced Goliath — 1 Samuel 17."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "So awesome! So it wasn't because the stone was magical, right?"
+        },
+        {
+          speaker: "ocean",
+          text: "Exactly, Kai. It wasn't the stone or David's own strength—it was because God was with David."
+        }
+      ],
+      conclusion:
+        "From the story of David and Goliath, we learn that facing big challenges doesn't require waiting until we are big or mighty. Like David, when we trust and rely on God, even the simplest things we have can be used by God to bring victory.",
+      verse:
+        "\"It is not by sword or spear that the Lord saves; for the battle is the Lord's.\"",
+      verseRef: "1 Samuel 17:47"
+    }
   }
 ];

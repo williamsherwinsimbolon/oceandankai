@@ -20,30 +20,85 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="story.css?v=16" />
+  <link rel="stylesheet" href="story.css?v=22" />
 </head>
 
 <body>
-  <!-- Stage 1: First-Visit Interactive Sticker Welcome Screen (Ocean & Kai) -->
-  <div class="welcome-splash" id="welcomeSplash" role="dialog" aria-modal="true" aria-label="Sambutan Ocean dan Kai">
+  <!-- Stage 1: Brief Auto-Dismiss Intro Splash (Ocean & Kai) -->
+  <div class="welcome-splash" id="welcomeSplash" role="status" aria-live="polite" aria-label="Sambutan Ocean dan Kai">
     <div class="welcome-inner">
       <div class="sticker-bubble" id="stickerBubble">
         <span class="bubble-wave" aria-hidden="true">👋</span>
-        <span id="stickerBubbleText">Klik tombol Hai untuk masuk!</span>
+        <span id="stickerBubbleText" data-i18n="splashGreeting">Hai! Selamat datang ✨</span>
       </div>
 
-      <button type="button" class="sticker-card" id="welcomeStickerBtn" aria-label="Stiker Ocean dan Kai">
+      <div class="sticker-card">
         <span class="sticker-spark s1" aria-hidden="true">✨</span>
         <span class="sticker-spark s2" aria-hidden="true">❤️</span>
         <div class="sticker-frame">
           <img src="images/sticker-ocean-kai.jpg" alt="Stiker Ocean mencium adik Kai" />
         </div>
         <span class="sticker-tag">Ocean &amp; Kai</span>
-      </button>
+      </div>
 
-      <button type="button" class="welcome-enter-btn" id="welcomeEnterBtn">
-        <span class="btn-wave" aria-hidden="true">👋</span> Hai!
+      <div class="intro-promo-banner" aria-label="Info versi Bahasa Inggris">
+        <span class="promo-badge" data-i18n="promoBadge">BARU</span>
+        <div class="promo-copy">
+          <strong data-i18n="promoTitle">Sekarang Ada Versi Bahasa Inggris!</strong>
+          <span data-i18n="promoSub">Tekan tombol ID / EN di kanan atas</span>
+        </div>
+      </div>
+
+      <button type="button" class="intro-skip-btn" id="welcomeSkipBtn">
+        <span data-i18n="btnSkip">Lewati</span>
+        <span class="skip-countdown" id="welcomeSkipCountdown">(10)</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Stage 2: Cinematic Family Photo Showcase Intro -->
+  <div class="family-intro-stage" id="familyIntroStage" aria-hidden="true">
+    <div class="intro-content">
+      <p class="intro-kicker" data-i18n="introKickerHome">Selamat Datang di Rumah Kami</p>
+      <div class="intro-photo-fan">
+        <div class="intro-photo-card p1">
+          <img src="images/char-daddy-face.png" alt="Karakter Daddy" />
+          <span>Daddy</span>
+        </div>
+        <div class="intro-photo-card p2">
+          <img src="images/char-mami-face.png" alt="Karakter Mommy" />
+          <span>Mommy</span>
+        </div>
+        <div class="intro-photo-card p3">
+          <img src="images/char-ocean-face.png?v=2" alt="Karakter Ocean" />
+          <span>Ocean</span>
+        </div>
+        <div class="intro-photo-card p4">
+          <img src="images/char-kai-face.png?v=2" alt="Karakter Kai" />
+          <span>Kai</span>
+        </div>
+      </div>
+      <h2 class="intro-title" id="introFamilyTitle">Keluarga <span class="accent-word">Ocean dan Kai</span></h2>
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 3: Brief "Cerita Hari Ini" Title Card -->
+  <div class="story-intro-stage" id="storyIntroStage" aria-hidden="true">
+    <div class="story-intro-inner">
+      <div class="story-intro-avatars" aria-hidden="true">
+        <img src="images/char-ocean-face.png?v=2" alt="" />
+        <img src="images/char-kai-face.png?v=2" alt="" />
+      </div>
+      <p class="intro-kicker" data-i18n="introKickerStory">Cerita Hari Ini</p>
+      <h2 class="story-intro-title" id="introStoryTitle">Daud &amp; Goliat</h2>
+      <p class="story-intro-meta" id="introStoryMeta">1 Samuel 17 &middot; Ocean &amp; Kai</p>
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar is-short"></div>
+      </div>
+      <p class="story-intro-lang-note" data-i18n="promoShort">🌐 Tersedia dalam Bahasa Indonesia &amp; English</p>
     </div>
   </div>
 
@@ -228,7 +283,7 @@
           </g>
         </g>
 
-        <text x="120" y="120" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6e6e73">Daud &amp; Goliat</text>
+        <text x="120" y="120" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="10.5" font-weight="600" fill="#6e6e73" data-i18n="svgDavid">Daud &amp; Goliat</text>
       </svg>
     </div>
 
@@ -260,7 +315,7 @@
           <circle cx="17" cy="15" r="1.2" fill="#1f2937" />
           <circle cx="23" cy="15" r="1.2" fill="#1f2937" />
         </g>
-        <text x="110" y="109" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="10" font-weight="600" fill="#6e6e73">Musa</text>
+        <text x="110" y="109" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="10" font-weight="600" fill="#6e6e73" data-i18n="svgMoses">Musa</text>
       </svg>
     </div>
   </div>
@@ -268,20 +323,25 @@
   <!-- Shared Minimal Apple Navbar -->
   <header class="apple-nav">
     <div class="nav-wrap">
-      <a href="index.html" class="nav-brand">Keluarga Ocean dan Kai</a>
+      <a href="index.html" class="nav-brand" data-i18n="brand">Keluarga Ocean dan Kai</a>
 
       <nav class="nav-menu" aria-label="Navigasi Utama">
-        <a href="#cerita-hari-ini" class="nav-item is-active">Cerita Alkitab</a>
-        <a href="#simpulan" class="nav-item">Simpulan &amp; Ayat</a>
+        <a href="#cerita-hari-ini" class="nav-item is-active" data-i18n="navStory">Cerita Alkitab</a>
+        <a href="#simpulan" class="nav-item" data-i18n="navReflection">Simpulan &amp; Ayat</a>
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="xmas-toggle lang-toggle" id="langToggle" aria-pressed="false" title="Ganti Bahasa (Indonesia / English)">
+          <span aria-hidden="true">🌐</span>
+          <span class="lang-label" id="langLabel">ID</span>
+        </button>
         <button type="button" class="xmas-toggle music-toggle" id="musicToggle" aria-pressed="false" title="Nyalakan / Matikan Musik Latar">
           <span class="music-icon" aria-hidden="true">🔇</span>
-          <span class="music-label">Musik</span>
+          <span class="music-label" data-i18n="btnMusic">Musik</span>
         </button>
         <button type="button" class="xmas-toggle" id="xmasToggle" aria-pressed="true" title="Matikan / Nyalakan Animasi Latar">
-          <span aria-hidden="true">🎈</span> Animasi
+          <span aria-hidden="true">🎈</span>
+          <span class="anim-label" data-i18n="btnAnim">Animasi</span>
         </button>
       </div>
     </div>
@@ -292,7 +352,7 @@
     <section class="story-header-section">
       <div class="container container-story">
         <div class="header-top">
-          <p class="eyebrow">Cerita Alkitab Harian &middot; Ocean &amp; Kai</p>
+          <p class="eyebrow" data-i18n="headerEyebrow">Cerita Alkitab Harian &middot; Ocean &amp; Kai</p>
           <h1 class="story-headline" id="storyTitle">Daud &amp; Goliat</h1>
           <p class="story-lead" id="storySubtitle"></p>
           <p class="story-meta" id="storyMeta">Cerita #01 &middot; 1 Samuel 17</p>
@@ -307,7 +367,7 @@
             <img src="images/char-ocean-face.png?v=2" alt="Karakter Kakak Ocean" />
             <figcaption>
               <strong>Ocean</strong>
-              <span>Kakak</span>
+              <span data-i18n="roleOcean">Kakak</span>
             </figcaption>
           </figure>
 
@@ -315,7 +375,7 @@
             <img src="images/char-kai-face.png?v=2" alt="Karakter Adik Kai" />
             <figcaption>
               <strong>Kai</strong>
-              <span>Adik</span>
+              <span data-i18n="roleKai">Adik</span>
             </figcaption>
           </figure>
         </div>
@@ -331,7 +391,7 @@
 
         <!-- Simpulan & Ayat -->
         <section class="reflection-block" id="simpulan">
-          <p class="reflection-eyebrow">Simpulan</p>
+          <p class="reflection-eyebrow" data-i18n="reflectionTitle">Simpulan</p>
           <p class="reflection-text" id="storyConclusion"></p>
 
           <blockquote class="verse-block">
@@ -340,10 +400,10 @@
           </blockquote>
 
           <div class="share-bar">
-            <a href="#" class="text-btn primary" id="shareWaBtn" target="_blank" rel="noopener noreferrer">
+            <a href="#" class="text-btn primary" id="shareWaBtn" target="_blank" rel="noopener noreferrer" data-i18n="btnShareWa">
               Bagikan ke WhatsApp
             </a>
-            <button type="button" class="text-btn secondary" id="copyStoryBtn">
+            <button type="button" class="text-btn secondary" id="copyStoryBtn" data-i18n="btnCopy">
               Salin Renungan
             </button>
           </div>
@@ -357,19 +417,19 @@
   <footer class="apple-footer">
     <div class="container footer-grid">
       <div>
-        <div class="footer-title">Keluarga Ocean dan Kai</div>
+        <div class="footer-title" data-i18n="brand">Keluarga Ocean dan Kai</div>
         <p class="footer-sub">William Sherwin Simbolon &bull; Ester J E W Ndruru &bull; Ocean Abygail Simbolon &bull; Kai Nicanor Simbolon</p>
       </div>
       <div class="footer-copy">
-        &copy; <span id="currentYear"></span> Keluarga Ocean dan Kai &middot; <em>Yosua 24:15</em>
+        &copy; <span id="currentYear"></span> <span data-i18n="brand">Keluarga Ocean dan Kai</span> &middot; <em data-i18n="footerVerse">Yosua 24:15</em>
       </div>
     </div>
   </footer>
 
   <audio id="storyBgm" src="audio/story-bgm.mp3?v=2" loop preload="metadata"></audio>
 
-  <script src="stories.js?v=15"></script>
-  <script src="story.js?v=14"></script>
+  <script src="stories.js?v=16"></script>
+  <script src="story.js?v=20"></script>
 </body>
 
 </html>
