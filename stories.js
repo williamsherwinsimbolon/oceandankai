@@ -34,10 +34,207 @@ const STORY_CHARACTERS = {
 
 const BIBLE_STORIES = [
   {
+    id: "musa-membelah-laut-merah",
+    episode: "Cerita #05",
+    publishDate: "2026-12-30",
+    dateLabel: "Cerita Hari Ini",
+    category: "Pertolongan & Kuasa Tuhan",
+    title: "Musa Membelah Laut Merah",
+    subtitle: "Saat jalan terasa buntu di tepi lautan, Tuhan membuka jalan ajaib di tengah Laut Merah bagi umat-Nya.",
+    bibleBook: "Keluaran 14",
+    dialogue: [
+      {
+        speaker: "ocean",
+        text: "Kai, coba bayangin! Kalau kita lagi jalan-jalan terus tiba-tiba di depan ada laut yang super luas dan nggak ada jembatan sama sekali, kita bisa lewat nggak?"
+      },
+      {
+        speaker: "kai",
+        text: "Mmm… nggak bisa dong, Kak! Harus naik kapal atau putar balik!"
+      },
+      {
+        speaker: "ocean",
+        text: "Nah, hari ini Kakak mau cerita tentang Musa dan bangsa Israel yang pernah ngalamin hal itu persis, Kai! Bahkan waktu itu, nggak ada kapal dan mereka nggak bisa putar balik."
+      },
+      {
+        speaker: "kai",
+        text: "Hah? Kenapa nggak bisa putar balik, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Jadi begini, Kai. Tuhan baru aja membebaskan bangsa Israel keluar dari Mesir dengan dipimpin oleh Musa. Tuhan bahkan menuntun mereka dengan tiang awan di siang hari dan tiang api di malam hari!"
+      },
+      {
+        speaker: "kai",
+        text: "Waaah, keren banget! Berarti mereka aman terus dong?"
+      },
+      {
+        speaker: "ocean",
+        text: "Tiba-tiba Raja Firaun berubah pikiran dan mengejar mereka dengan pasukan kereta kuda! Bangsa Israel pun terjebak: di depan ada Laut Merah yang luas, di belakang ada pasukan Firaun. Semua orang jadi panik dan ketakutan. Tapi Musa tetap tenang dan berkata, \"Janganlah takut! Berdirilah tetap dan lihatlah keselamatan dari Tuhan!\"",
+        illustration: {
+          src: "images/stories/musa-laut-merah-1.jpg",
+          alt: "Ilustrasi Musa menenangkan bangsa Israel di tepi Laut Merah dengan tiang awan Tuhan yang menyertai mereka",
+          caption: "Di tepi Laut Merah yang luas, Musa menenangkan bangsa Israel agar tetap percaya kepada pertolongan Tuhan."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Terus gimana cara mereka nyeberang lautnya, Kak? Kan airnya dalam banget!"
+      },
+      {
+        speaker: "ocean",
+        text: "Tuhan bilang ke Musa supaya mengangkat tongkatnya dan mengulurkan tangannya ke atas Laut Merah. Begitu Musa taat melakukannya, Tuhan mengirimkan angin timur yang sangat kencang sepanjang malam!"
+      },
+      {
+        speaker: "kai",
+        text: "Wuuush! Terus air lautnya ke mana, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Air Laut Merah langsung terbelah dua, Kai! Di kiri dan kanan berdiri dinding air yang tinggi banget kayak akuarium raksasa, dan di tengah-tengahnya muncul jalan tanah yang kering!",
+        illustration: {
+          src: "images/stories/musa-laut-merah-2.jpg",
+          alt: "Ilustrasi Musa mengangkat tongkatnya dan Laut Merah terbelah menjadi dua dinding air tinggi dengan jalan kering di tengahnya",
+          caption: "Saat Musa taat mengangkat tongkatnya, Tuhan membelah Laut Merah dan membuka jalan kering di tengah lautan."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Waaah, ajaib banget!! Ada ikan-ikan yang kelihatan di dinding airnya nggak ya, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Hehe, mungkin aja ada ikan yang ikut melongo lihat mereka lewat! Akhirnya seluruh bangsa Israel—ayah, ibu, anak-anak, sampai domba-domba mereka—berjalan dengan aman melewati dasar laut yang kering sampai ke seberang!",
+        illustration: {
+          src: "images/stories/musa-laut-merah-3.jpg",
+          alt: "Ilustrasi bangsa Israel berjalan dengan gembira dan aman melintasi jalan kering di tengah Laut Merah yang terbelah",
+          caption: "Seluruh bangsa Israel berjalan melintasi dasar Laut Merah yang kering dengan selamat menuju seberang."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Terus pasukan Firaun yang ngejar gimana, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Begitu semua bangsa Israel sudah selamat di seberang, Tuhan menyuruh Musa mengulurkan tangannya lagi. Air laut pun kembali menyatu sehingga pasukan Firaun nggak bisa lagi mengejar mereka. Bangsa Israel langsung bernyanyi, menari, dan bersyukur kepada Tuhan!"
+      },
+      {
+        speaker: "kai",
+        text: "Keren banget Tuhan ya, Kak! Kalau lagi ada masalah yang kelihatannya nggak ada jalan keluar, Tuhan pasti bisa bukain jalan!"
+      },
+      {
+        speaker: "ocean",
+        text: "Betul banget, Kai! Nggak ada yang mustahil bagi Tuhan. Yang penting kita tetap percaya dan taat sama Tuhan seperti Musa."
+      }
+    ],
+    conclusion:
+      "Dari cerita Musa membelah Laut Merah, kita belajar untuk tidak panik saat menghadapi jalan buntu atau masalah yang terasa terlalu besar. Saat kita percaya dan taat kepada Tuhan, Dia sanggup membuka jalan pertolongan dengan cara yang ajaib.",
+    verse:
+      "\"Janganlah takut, berdirilah tetap dan lihatlah keselamatan dari Tuhan, yang akan diberikan-Nya hari ini kepadamu.\"",
+    verseRef: "Keluaran 14:13",
+    en: {
+      episode: "Story #05",
+      category: "God's Help & Power",
+      title: "Moses Parts the Red Sea",
+      subtitle: "When the road seemed completely blocked at the edge of the sea, God opened a miraculous path right through the Red Sea for His people.",
+      bibleBook: "Exodus 14",
+      dialogue: [
+        {
+          speaker: "ocean",
+          text: "Kai, imagine this! If we were walking and suddenly there was a huge ocean right in front of us with no bridge at all, could we cross it?"
+        },
+        {
+          speaker: "kai",
+          text: "Hmm… no way! We'd need a boat or we'd have to turn back!"
+        },
+        {
+          speaker: "ocean",
+          text: "Well, today I want to tell you about Moses and the Israelites, who faced that exact situation, Kai! And they didn't have a boat, and they couldn't turn back either."
+        },
+        {
+          speaker: "kai",
+          text: "Huh? Why couldn't they turn back?"
+        },
+        {
+          speaker: "ocean",
+          text: "Here's what happened, Kai. God had just freed the Israelites from Egypt, with Moses leading them. God even guided them with a pillar of cloud by day and a pillar of fire by night!"
+        },
+        {
+          speaker: "kai",
+          text: "Woooow, so cool! Then they were safe the whole time, right?"
+        },
+        {
+          speaker: "ocean",
+          text: "Suddenly, Pharaoh changed his mind and chased after them with his army and chariots! The Israelites were trapped: the wide Red Sea was in front of them, and Pharaoh's army was behind them. Everyone panicked and got scared. But Moses stayed calm and said, \"Do not be afraid! Stand firm and you will see the deliverance the Lord will bring you!\"",
+          illustration: {
+            src: "images/stories/musa-laut-merah-1.jpg",
+            alt: "Illustration of Moses reassuring the Israelites at the shore of the Red Sea with God's pillar of cloud watching over them",
+            caption: "At the edge of the wide Red Sea, Moses reassured the Israelites to trust in God's help."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Then how did they cross the sea? The water was super deep!"
+        },
+        {
+          speaker: "ocean",
+          text: "God told Moses to raise his staff and stretch out his hand over the Red Sea. As soon as Moses obeyed, God sent a mighty east wind that blew all night long!"
+        },
+        {
+          speaker: "kai",
+          text: "Whooosh! Where did all the water go?"
+        },
+        {
+          speaker: "ocean",
+          text: "The Red Sea split right in two, Kai! Tall walls of water stood up on the left and right like a giant aquarium, and a dry path appeared right down the middle!",
+          illustration: {
+            src: "images/stories/musa-laut-merah-2.jpg",
+            alt: "Illustration of Moses raising his staff as the Red Sea parts into two towering walls of water with a dry path in between",
+            caption: "When Moses obediently raised his staff, God parted the Red Sea and opened a dry path through the waters."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Woooow, amazing!! Do you think little fish could be seen inside the water walls?"
+        },
+        {
+          speaker: "ocean",
+          text: "Hehe, maybe some fish were peeking out in surprise as they walked by! All the Israelites—moms, dads, kids, and even their sheep—walked safely across the dry seafloor all the way to the other side!",
+          illustration: {
+            src: "images/stories/musa-laut-merah-3.jpg",
+            alt: "Illustration of the Israelites walking joyfully and safely along the dry path through the parted Red Sea",
+            caption: "All the Israelites walked safely across the dry seafloor of the Red Sea to the other shore."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "And what happened to Pharaoh's army chasing them?"
+        },
+        {
+          speaker: "ocean",
+          text: "Once every single Israelite was safely on the other shore, God told Moses to stretch out his hand again. The sea rushed back together so Pharaoh's army couldn't chase them anymore. The Israelites sang, danced, and thanked God!"
+        },
+        {
+          speaker: "kai",
+          text: "God is so awesome! Even when a problem looks like there's no way out, God can always make a way!"
+        },
+        {
+          speaker: "ocean",
+          text: "That's right, Kai! Nothing is impossible for God. What matters is that we keep trusting and obeying Him just like Moses did."
+        }
+      ],
+      conclusion:
+        "From the story of Moses parting the Red Sea, we learn not to panic when we face a dead end or a problem that feels too big. When we trust and obey God, He is able to make a way and rescue us in miraculous ways.",
+      verse:
+        "\"Do not be afraid. Stand firm and you will see the deliverance the Lord will bring you today.\"",
+      verseRef: "Exodus 14:13"
+    }
+  },
+  {
     id: "nuh-dan-bahtera",
     episode: "Cerita #04",
     publishDate: "2026-12-29",
-    dateLabel: "Cerita Hari Ini",
+    dateLabel: "Cerita Sebelumnya",
     category: "Ketaatan & Janji Tuhan",
     title: "Nuh & Bahtera",
     subtitle: "Saat ketaatan Nuh membangun bahtera menyelamatkan keluarganya, dan pelangi menjadi tanda janji kasih Tuhan.",
