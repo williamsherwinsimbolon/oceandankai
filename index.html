@@ -19,29 +19,31 @@
   <link rel="apple-touch-icon" href="images/favicon-ocean-kai.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="story.css?v=22" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="story.css?v=24" />
 </head>
 
 <body>
-  <!-- Stage 1: Brief Auto-Dismiss Intro Splash (Ocean & Kai) -->
-  <div class="welcome-splash" id="welcomeSplash" role="status" aria-live="polite" aria-label="Sambutan Ocean dan Kai">
-    <div class="welcome-inner">
-      <div class="sticker-bubble" id="stickerBubble">
-        <span class="bubble-wave" aria-hidden="true">👋</span>
-        <span id="stickerBubbleText" data-i18n="splashGreeting">Hai! Selamat datang ✨</span>
+  <!-- Stage 1: Festive New Year 2027 Welcome Splash (Ocean & Kai) -->
+  <div class="welcome-splash is-newyear" id="welcomeSplash" role="status" aria-live="polite" aria-label="Ucapan Tahun Baru 2027 dari Keluarga Ocean dan Kai">
+    <div class="ny-splash-snow" aria-hidden="true"></div>
+    <div class="welcome-inner ny-welcome-inner">
+      <div class="ny-splash-header">
+        <p class="ny-splash-kicker" data-i18n="nyKicker">Selamat Natal &amp;</p>
+        <h1 class="ny-splash-script" data-i18n="nyHeadline">Selamat Tahun Baru 2027</h1>
+        <p class="ny-splash-wish" data-i18n="nySplashWish">Kiranya damai sejahtera, sukacita, dan penyertaan Tuhan senantiasa menyertai sepanjang tahun yang baru ✨</p>
       </div>
 
-      <div class="sticker-card">
-        <span class="sticker-spark s1" aria-hidden="true">✨</span>
-        <span class="sticker-spark s2" aria-hidden="true">❤️</span>
+      <div class="sticker-card ny-sticker-card">
+        <span class="sticker-spark s1" aria-hidden="true">❄️</span>
+        <span class="sticker-spark s2" aria-hidden="true">✨</span>
         <div class="sticker-frame">
           <img src="images/sticker-ocean-kai.jpg" alt="Stiker Ocean mencium adik Kai" />
         </div>
-        <span class="sticker-tag">Ocean &amp; Kai</span>
+        <span class="sticker-tag" data-i18n="nyFromTag">Dari Keluarga Ocean &amp; Kai</span>
       </div>
 
-      <div class="intro-promo-banner" aria-label="Info versi Bahasa Inggris">
+      <div class="intro-promo-banner ny-promo-banner" aria-label="Info versi Bahasa Inggris">
         <span class="promo-badge" data-i18n="promoBadge">BARU</span>
         <div class="promo-copy">
           <strong data-i18n="promoTitle">Sekarang Ada Versi Bahasa Inggris!</strong>
@@ -49,7 +51,7 @@
         </div>
       </div>
 
-      <button type="button" class="intro-skip-btn" id="welcomeSkipBtn">
+      <button type="button" class="intro-skip-btn ny-skip-btn" id="welcomeSkipBtn">
         <span data-i18n="btnSkip">Lewati</span>
         <span class="skip-countdown" id="welcomeSkipCountdown">(10)</span>
       </button>
@@ -348,8 +350,26 @@
   </header>
 
   <main>
+    <!-- Festive New Year 2027 Greeting Card (Front Banner) -->
+    <section class="newyear-banner-section" id="newYearBanner" aria-label="Ucapan Tahun Baru 2027">
+      <div class="container container-story">
+        <div class="newyear-card">
+          <div class="newyear-card-scrim" aria-hidden="true"></div>
+          <div class="newyear-card-content">
+            <span class="newyear-pill" data-i18n="nyPill">❄️ Natal &amp; Tahun Baru 2027</span>
+            <p class="newyear-sub-script" data-i18n="nyCardSubScript">Merry Christmas &amp;</p>
+            <h2 class="newyear-script-title" data-i18n="nyHeadline">Selamat Tahun Baru 2027</h2>
+            <p class="newyear-message" data-i18n="nyCardMessage">
+              Kiranya kasih, damai sejahtera, dan penyertaan Tuhan selalu menyertai setiap langkah kita di tahun yang baru.
+            </p>
+            <p class="newyear-signature" data-i18n="nyCardSignature">— Keluarga Ocean &amp; Kai</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Clean Editorial Storybook Header -->
-    <section class="story-header-section">
+    <section class="story-header-section has-ny-banner">
       <div class="container container-story">
         <div class="header-top">
           <p class="eyebrow" data-i18n="headerEyebrow">Cerita Alkitab Harian &middot; Ocean &amp; Kai</p>
@@ -429,7 +449,7 @@
   <audio id="storyBgm" src="audio/story-bgm.mp3?v=2" loop preload="metadata"></audio>
 
   <script src="stories.js?v=17"></script>
-  <script src="story.js?v=20"></script>
+  <script src="story.js?v=21"></script>
 </body>
 
 </html>

@@ -4,6 +4,14 @@ const UI_TEXT = {
   id: {
     pageTitle: "Cerita Alkitab — Ocean & Kai | Keluarga Ocean dan Kai",
     splashGreeting: "Hai! Selamat datang ✨",
+    nyKicker: "Selamat Natal &",
+    nyHeadline: "Selamat Tahun Baru 2027",
+    nySplashWish: "Kiranya damai sejahtera, sukacita, dan penyertaan Tuhan senantiasa menyertai sepanjang tahun yang baru ✨",
+    nyFromTag: "Dari Keluarga Ocean & Kai",
+    nyPill: "❄️ Natal & Tahun Baru 2027",
+    nyCardSubScript: "Selamat Natal &",
+    nyCardMessage: "Kiranya kasih, damai sejahtera, dan penyertaan Tuhan selalu menyertai setiap langkah kita di tahun yang baru.",
+    nyCardSignature: "— Keluarga Ocean & Kai",
     promoBadge: "BARU",
     promoTitle: "Sekarang Ada Versi Bahasa Inggris!",
     promoSub: "Tekan tombol ID / EN di kanan atas",
@@ -45,6 +53,14 @@ const UI_TEXT = {
   en: {
     pageTitle: "Bible Stories — Ocean & Kai | Ocean & Kai's Family",
     splashGreeting: "Hi! Welcome ✨",
+    nyKicker: "Merry Christmas &",
+    nyHeadline: "Happy New Year 2027",
+    nySplashWish: "May God's peace, joy, and abundant blessings be with you throughout the new year ✨",
+    nyFromTag: "From Ocean & Kai's Family",
+    nyPill: "❄️ Christmas & New Year 2027",
+    nyCardSubScript: "Merry Christmas &",
+    nyCardMessage: "May God's love, peace, and guidance shine upon every step we take in this brand-new year.",
+    nyCardSignature: "— Ocean & Kai's Family",
     promoBadge: "NEW",
     promoTitle: "Now Available in English!",
     promoSub: "Tap the ID / EN button at the top right",
@@ -376,7 +392,7 @@ function initThreeStageWelcome(todayStory) {
     if (introStoryMeta) introStoryMeta.textContent = `${localized.bibleBook} · Ocean & Kai`;
   }
 
-  const STORAGE_KEY = "oceanSimbolon_intro_v2";
+  const STORAGE_KEY = "oceanSimbolon_intro_ny2027";
   let alreadyShown = false;
   try {
     alreadyShown = sessionStorage.getItem(STORAGE_KEY) === "1";

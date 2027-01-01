@@ -1331,7 +1331,7 @@ body.snow-paused .santa-sky {
   to { width: 100%; }
 }
 
-@media (max-width: 720px) {
+  @media (max-width: 720px) {
   .intro-photo-fan {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 340px;
@@ -1341,5 +1341,274 @@ body.snow-paused .santa-sky {
   .story-intro-avatars img {
     width: 86px;
     height: 86px;
+  }
+}
+
+/* ================================
+   7. Festive New Year 2027 Theme
+   (Frosted Pine, Red & Silver Ornaments, Crimson Calligraphy)
+   ================================ */
+:root {
+  --ny-crimson: #9e0b16;
+  --ny-crimson-deep: #7a0710;
+  --ny-ice-bg: #eef4f8;
+  --font-script: "Great Vibes", "Newsreader", Georgia, cursive;
+}
+
+/* Front Page New Year Greeting Card */
+.newyear-banner-section {
+  padding: 4.85rem 0 1.25rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.story-header-section.has-ny-banner {
+  padding-top: 2.25rem;
+}
+
+.newyear-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2.4rem 2.75rem;
+  background:
+    url("images/newyear-2027-bg.jpg?v=2") left center / cover no-repeat,
+    linear-gradient(135deg, #e8f0f6 0%, #fffdf8 100%);
+  border: 1px solid rgba(158, 11, 22, 0.14);
+  box-shadow:
+    0 20px 48px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.newyear-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.04) 44%,
+    rgba(255, 253, 249, 0.68) 62%,
+    rgba(255, 253, 249, 0.86) 100%
+  );
+  pointer-events: none;
+}
+
+.newyear-card-content {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 56%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.newyear-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(158, 11, 22, 0.08);
+  border: 1px solid rgba(158, 11, 22, 0.18);
+  color: var(--ny-crimson);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.newyear-sub-script {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ny-crimson-deep);
+  letter-spacing: 0.01em;
+}
+
+.newyear-script-title {
+  margin: 0.05rem 0 0.65rem;
+  font-family: var(--font-script);
+  font-size: clamp(2.45rem, 4.8vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ny-crimson);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+}
+
+.newyear-message {
+  margin: 0 0 0.85rem;
+  max-width: 390px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.newyear-signature {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ny-crimson-deep);
+}
+
+/* Stage 1 Welcome Splash — Festive Frosted Pine & Ornaments */
+.welcome-splash.is-newyear {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 253, 249, 0.16) 0%,
+      rgba(255, 253, 249, 0.46) 55%,
+      rgba(245, 249, 253, 0.72) 100%
+    ),
+    url("images/newyear-2027-bg.jpg?v=2") left top / cover no-repeat;
+  background-color: var(--ny-ice-bg);
+  overflow-y: auto;
+}
+
+.ny-splash-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 76% 18%, rgba(255, 255, 255, 0.9) 0 3px, transparent 4px),
+    radial-gradient(circle at 86% 42%, rgba(255, 255, 255, 0.85) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 64% 72%, rgba(255, 255, 255, 0.85) 0 2px, transparent 3px),
+    radial-gradient(circle at 26% 78%, rgba(255, 255, 255, 0.9) 0 3px, transparent 4px);
+  animation: nySnowTwinkle 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes nySnowTwinkle {
+  0% { opacity: 0.45; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(5px); }
+}
+
+.ny-welcome-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  gap: 1.05rem;
+  padding: 1.5rem 1.4rem;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14);
+}
+
+.ny-splash-header {
+  text-align: center;
+}
+
+.ny-splash-kicker {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ny-crimson-deep);
+}
+
+.ny-splash-script {
+  margin: 0.05rem 0 0.45rem;
+  font-family: var(--font-script);
+  font-size: clamp(2.55rem, 8.5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--ny-crimson);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+}
+
+.ny-splash-wish {
+  margin: 0 auto;
+  max-width: 360px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.ny-sticker-card .sticker-frame {
+  width: 196px;
+  height: 228px;
+  border-radius: 32px;
+  padding: 8px;
+  border: 2px solid rgba(158, 11, 22, 0.2);
+  box-shadow: 0 18px 42px rgba(158, 11, 22, 0.16);
+}
+
+.ny-sticker-card .sticker-frame img {
+  border-radius: 24px;
+}
+
+.ny-sticker-card .sticker-tag {
+  background: linear-gradient(135deg, #b91c1c, #881337);
+  box-shadow: 0 8px 20px rgba(158, 11, 22, 0.28);
+}
+
+.ny-promo-banner {
+  margin-top: 0.55rem;
+}
+
+.ny-skip-btn {
+  border-color: rgba(158, 11, 22, 0.24);
+  color: var(--ny-crimson-deep);
+}
+
+.ny-skip-btn:hover {
+  background: rgba(158, 11, 22, 0.06);
+  border-color: rgba(158, 11, 22, 0.42);
+}
+
+@media (max-width: 720px) {
+  .newyear-banner-section {
+    padding: 4.35rem 0 0.85rem;
+  }
+
+  .story-header-section.has-ny-banner {
+    padding-top: 1.5rem;
+  }
+
+  .newyear-card {
+    min-height: 320px;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 8.5rem 1.35rem 1.65rem;
+    background-position: left top;
+  }
+
+  .newyear-card-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(244, 248, 252, 0.05) 0%,
+      rgba(244, 248, 252, 0.25) 34%,
+      rgba(247, 250, 253, 0.9) 56%,
+      rgba(247, 250, 253, 0.96) 100%
+    );
+  }
+
+  .newyear-card-content {
+    width: 100%;
+  }
+
+  .newyear-script-title {
+    font-size: clamp(2.2rem, 10vw, 2.9rem);
+  }
+
+  .ny-welcome-inner {
+    padding: 1.25rem 1.1rem;
+    gap: 0.85rem;
+  }
+
+  .ny-sticker-card .sticker-frame {
+    width: 170px;
+    height: 196px;
   }
 }
