@@ -34,10 +34,207 @@ const STORY_CHARACTERS = {
 
 const BIBLE_STORIES = [
   {
+    id: "yunus-dan-ikan-besar",
+    episode: "Cerita #06",
+    publishDate: "2027-01-01",
+    dateLabel: "Cerita Hari Ini",
+    category: "Ketaatan & Kesempatan Baru",
+    title: "Yunus & Ikan Besar",
+    subtitle: "Saat Yunus sempat lari dari tugas Tuhan, Tuhan tetap menjaganya lewat ikan besar dan memberinya kesempatan baru untuk taat.",
+    bibleBook: "Yunus 1–3",
+    dialogue: [
+      {
+        speaker: "ocean",
+        text: "Selamat Tahun Baru, Kai! Di hari pertama tahun baru ini, Kakak punya cerita seru banget tentang seseorang yang pernah menginap di dalam perut ikan raksasa!"
+      },
+      {
+        speaker: "kai",
+        text: "Haaah?! Di dalam perut ikan?! Emang nggak sempit dan gelap ya, Kak? Siapa namanya?"
+      },
+      {
+        speaker: "ocean",
+        text: "Namanya Yunus, Kai! Jadi waktu itu Tuhan menyuruh Yunus pergi ke sebuah kota besar bernama Niniwe untuk mengingatkan penduduknya supaya berbuat baik dan kembali kepada Tuhan."
+      },
+      {
+        speaker: "kai",
+        text: "Terus Yunus langsung berangkat ke Niniwe dong, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Eh, ternyata nggak, Kai! Yunus malah takut dan nggak mau pergi. Dia justru naik kapal kayu berlayar jauh ke arah yang berlawanan supaya bisa sembunyi dari Tuhan."
+      },
+      {
+        speaker: "kai",
+        text: "Waduh, emangnya kita bisa sembunyi dari Tuhan, Kak? Kan Tuhan melihat semuanya!"
+      },
+      {
+        speaker: "ocean",
+        text: "Betul banget, Kai! Di tengah laut, tiba-tiba angin bertiup sangat kencang dan ombak jadi tinggi sekali sampai kapalnya bergoyang hebat. Para pelaut panik, lalu Yunus mengaku kalau badai itu terjadi karena dia tidak taat kepada Tuhan.",
+        illustration: {
+          src: "images/stories/yunus-ikan-besar-1.jpg",
+          alt: "Ilustrasi Yunus bersama para pelaut di atas kapal kayu yang diterjang ombak besar di tengah laut",
+          caption: "Saat Yunus lari dari perintah Tuhan, badai besar mengguncang kapal yang ditumpanginya di tengah lautan."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Aduh, kasihan! Terus gimana nasib Yunus, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Yunus meminta para pelaut menurunkannya ke laut supaya badainya berhenti. Begitu Yunus masuk ke laut, ombaknya langsung tenang! Dan Tuhan yang penuh kasih menyiapkan seekor ikan super besar untuk menelan Yunus supaya dia tetap selamat."
+      },
+      {
+        speaker: "kai",
+        text: "Waaah, jadi ikannya malah nolongin Yunus ya, Kak?! Terus Yunus ngapain aja di dalam perut ikan?"
+      },
+      {
+        speaker: "ocean",
+        text: "Selama tiga hari tiga malam di dalam perut ikan besar, Yunus jadi sadar akan kesalahannya. Dia berdoa sungguh-sungguh, minta maaf kepada Tuhan, dan berjanji akan taat melakukan tugas dari Tuhan.",
+        illustration: {
+          src: "images/stories/yunus-ikan-besar-2.jpg",
+          alt: "Ilustrasi Yunus berdoa dengan tenang di dalam perut ikan besar yang berenang di bawah laut",
+          caption: "Selama tiga hari di dalam perut ikan besar, Yunus berdoa, menyesali kesalahannya, dan berjanji untuk taat."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Terus Tuhan dengar doanya Yunus nggak, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Dengar dong, Kai! Tuhan memerintahkan ikan besar itu berenang ke tepi pantai dan mengeluarkan Yunus dengan selamat di atas pasir yang kering. Tuhan memberi Yunus kesempatan kedua dan awal yang baru!",
+        illustration: {
+          src: "images/stories/yunus-ikan-besar-3.jpg",
+          alt: "Ilustrasi Yunus berdiri gembira dan bersyukur di pantai berpasir sementara ikan besar berenang menjauh di laut yang cerah",
+          caption: "Tuhan mengampuni Yunus dan mengantarnya selamat ke pantai, memberinya kesempatan baru untuk melangkah taat."
+        }
+      },
+      {
+        speaker: "kai",
+        text: "Horeee! Habis itu Yunus jadi pergi ke Niniwe ya, Kak?"
+      },
+      {
+        speaker: "ocean",
+        text: "Iya, Kai! Kali ini Yunus langsung taat dan pergi ke Niniwe. Penduduk Niniwe mendengarkan pesan Tuhan, lalu mereka semua bertobat dan berubah menjadi orang-orang yang baik!"
+      },
+      {
+        speaker: "kai",
+        text: "Wah, pas banget buat Tahun Baru ya, Kak! Kalau kemarin kita pernah salah, di tahun yang baru ini Tuhan selalu kasih kesempatan baru buat jadi anak yang taat!"
+      },
+      {
+        speaker: "ocean",
+        text: "Cerdas banget adik Kakak! Yuk, di tahun 2027 ini kita mulai dengan hati yang baru, selalu dengar suara Tuhan, dan semangat berbuat baik setiap hari!"
+      }
+    ],
+    conclusion:
+      "Dari cerita Yunus dan ikan besar, kita belajar bahwa kita tidak bisa bersembunyi dari Tuhan, tetapi kasih Tuhan selalu lebih besar dari kesalahan kita. Di tahun yang baru ini, Tuhan selalu memberi kesempatan baru bagi setiap orang yang mau berdoa, menyesali kesalahan, dan melangkah dalam ketaatan.",
+    verse:
+      "\"Dalam kesusahanku aku berseru kepada Tuhan, dan Ia menjawab aku.\"",
+    verseRef: "Yunus 2:2",
+    en: {
+      episode: "Story #06",
+      category: "Obedience & New Beginnings",
+      title: "Jonah & the Big Fish",
+      subtitle: "When Jonah tried to run away from God's mission, God kept him safe inside a giant fish and gave him a brand-new chance to obey.",
+      bibleBook: "Jonah 1–3",
+      dialogue: [
+        {
+          speaker: "ocean",
+          text: "Happy New Year, Kai! On this very first day of the new year, I have a super exciting story about someone who once stayed inside the belly of a giant fish!"
+        },
+        {
+          speaker: "kai",
+          text: "Whaaat?! Inside a fish's belly?! Wasn't it super cramped and dark? Who was it?"
+        },
+        {
+          speaker: "ocean",
+          text: "His name was Jonah, Kai! God told Jonah to go to a big city called Nineveh to remind the people there to do what is right and turn back to God."
+        },
+        {
+          speaker: "kai",
+          text: "So Jonah went straight to Nineveh right away, right?"
+        },
+        {
+          speaker: "ocean",
+          text: "Actually, no, Kai! Jonah got scared and didn't want to go. Instead, he boarded a wooden ship sailing far in the opposite direction to try to hide from God."
+        },
+        {
+          speaker: "kai",
+          text: "Uh-oh, can anyone really hide from God? God sees everything!"
+        },
+        {
+          speaker: "ocean",
+          text: "You're so right, Kai! Out in the middle of the sea, a fierce wind suddenly blew and giant waves tossed the ship wildly. The sailors panicked, and Jonah admitted the storm happened because he had disobeyed God.",
+          illustration: {
+            src: "images/stories/yunus-ikan-besar-1.jpg",
+            alt: "Illustration of Jonah and the sailors aboard a wooden ship tossed by big waves during a storm at sea",
+            caption: "When Jonah ran away from God's command, a mighty storm shook his ship in the middle of the sea."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Oh no! What happened to Jonah next?"
+        },
+        {
+          speaker: "ocean",
+          text: "Jonah asked the sailors to lower him into the sea so the storm would calm down. As soon as Jonah entered the water, the waves grew completely still! And our loving God sent a huge fish to swallow Jonah and keep him safe."
+        },
+        {
+          speaker: "kai",
+          text: "Whoa, so the big fish actually rescued Jonah?! What did Jonah do inside the fish's belly?"
+        },
+        {
+          speaker: "ocean",
+          text: "For three days and three nights inside the big fish, Jonah realized his mistake. He prayed with all his heart, said sorry to God, and promised to obey God's mission.",
+          illustration: {
+            src: "images/stories/yunus-ikan-besar-2.jpg",
+            alt: "Illustration of Jonah praying peacefully inside the gentle belly of the giant fish swimming underwater",
+            caption: "For three days inside the big fish, Jonah prayed, said sorry, and promised to obey God."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Did God hear Jonah's prayer?"
+        },
+        {
+          speaker: "ocean",
+          text: "Yes, He did, Kai! God commanded the big fish to swim to the shore and gently set Jonah back onto dry, sunny sand. God gave Jonah a second chance and a fresh new start!",
+          illustration: {
+            src: "images/stories/yunus-ikan-besar-3.jpg",
+            alt: "Illustration of Jonah standing joyfully and thankfully on a sunny beach as the friendly giant fish swims away",
+            caption: "God forgave Jonah and brought him safely to shore, giving him a brand-new start to walk in obedience."
+          }
+        },
+        {
+          speaker: "kai",
+          text: "Yay! And after that, Jonah went to Nineveh, right?"
+        },
+        {
+          speaker: "ocean",
+          text: "Yes, Kai! This time Jonah obeyed right away and went to Nineveh. The people listened to God's message, turned from their wrong ways, and changed their hearts!"
+        },
+        {
+          speaker: "kai",
+          text: "Whoa, that's such a great New Year story! Even if we made mistakes before, in this new year God always gives us a fresh chance to obey!"
+        },
+        {
+          speaker: "ocean",
+          text: "Spot on, little brother! Let's start 2027 with a fresh heart, always listening to God and cheering each other on to do good every day!"
+        }
+      ],
+      conclusion:
+        "From the story of Jonah and the big fish, we learn that we can never hide from God, yet His love is always bigger than our mistakes. In this brand-new year, God always offers a fresh start to everyone who prays, turns back to Him, and walks in obedience.",
+      verse:
+        "\"In my distress I called to the Lord, and He answered me.\"",
+      verseRef: "Jonah 2:2"
+    }
+  },
+  {
     id: "musa-membelah-laut-merah",
     episode: "Cerita #05",
     publishDate: "2026-12-30",
-    dateLabel: "Cerita Hari Ini",
+    dateLabel: "Cerita Sebelumnya",
     category: "Pertolongan & Kuasa Tuhan",
     title: "Musa Membelah Laut Merah",
     subtitle: "Saat jalan terasa buntu di tepi lautan, Tuhan membuka jalan ajaib di tengah Laut Merah bagi umat-Nya.",
